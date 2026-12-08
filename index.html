@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тамиздат по памяти / Tamizdat from memory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+<style>
+/* Fonts are served by tamizdatproject.org itself, so the embed renders exactly like the site
+   (same URLs as the timeline game; if the build hash changes, ask Alexander for the new ones).
+   The local Excelsior file and Google's Inter are fallbacks for working offline. */
+@font-face{
+  font-family:"Excelsior LT Std";
+  src:url("https://tamizdatproject.org/static/images/excelsior-lt-std.13c9f32f8942.woff") format("woff"),url("https://tamizdatproject.org/static/images/excelsior-lt-std.13009e353ffe.ttf") format("truetype"),url("excelsior-lt-std-3.ttf") format("truetype");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Inter Variable";
+  src:url("https://tamizdatproject.org/static/images/InterVariable.2bf3d951bf9d.woff2") format("woff2");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+:root{
+  /* ---- Tier 1 — primitives (tamizdat-design-system.md §2) ---- */
+  --ink-950:#1f2a2e; --ink-900:#263338; --ink-700:#576266; --ink-500:#8a9599; --ink-300:#c2c9cc;
+  --paper:#fcfaf7; --warm-100:#f5f3f0; --warm-150:#f0eeeb; --warm-200:#edebe8;
+  --indigo:#6155f5;
+  --alpha-black-10:rgba(0,0,0,.1); --alpha-black-12:rgba(0,0,0,.12); --alpha-black-20:rgba(0,0,0,.2);
+  --alpha-black-40:rgba(0,0,0,.4);
+
+  /* ---- Tier 2 — semantic tokens ---- */
+  --color-text-primary:var(--ink-900);
+  --color-text-secondary:var(--ink-700);
+  --color-text-tertiary:var(--ink-500);
+  --color-text-weak:var(--ink-300);
+  --color-text-inverse:var(--paper);
+  --color-surface-primary:var(--paper);
+  --color-surface-secondary:var(--warm-100);
+  --color-surface-secondary-hover:var(--warm-200);
+  --color-surface-secondary-active:var(--warm-150);
+  --color-surface-tertiary:var(--warm-200);
+  --color-surface-inverse:var(--ink-950);
+  --color-border:var(--alpha-black-10);
+  --color-border-secondary:var(--alpha-black-12);
+  --color-accent:var(--indigo);
+  --color-overlay:var(--alpha-black-40);
+
+  /* ---- Local additions (§10: not in the shared system — same as the timeline game) ---- */
+  --color-game-ink:#3e69b7;                     /* the games' one accent, used instead of the site's indigo */
+  --color-signal-correct:var(--color-game-ink); /* found pair */
+  --color-signal-adjust:#b3322b;                /* mismatch, last seconds, time is up */
+  --game-width:1180px;
+
+  --radius-s:4px; --radius-m:6px; --radius-l:8px; --radius-round:999px;
+
+  --font-sans:"Inter Variable","Inter",sans-serif;
+  --font-serif:"Excelsior LT Std","Excelsior",serif;
+  --container-pad:2rem;
+
+  /* ---- Typography tokens used below (§3) ---- */
+  --type-sans-d-m-reg-loose-fs:16px;   --type-sans-d-m-reg-loose-lh:24px;   --type-sans-d-m-reg-loose-ls:.1px;
+  --type-sans-d-m-bold-loose-fs:16px;  --type-sans-d-m-bold-loose-lh:24px;  --type-sans-d-m-bold-loose-ls:0px;
+  --type-sans-d-s-reg-loose-fs:14px;   --type-sans-d-s-reg-loose-lh:20px;   --type-sans-d-s-reg-loose-ls:.11px;
+  --type-sans-d-s-reg-tight-fs:14px;   --type-sans-d-s-reg-tight-lh:18px;   --type-sans-d-s-reg-tight-ls:.11px;
+  --type-sans-d-s-bold-tight-fs:14px;  --type-sans-d-s-bold-tight-lh:18px;  --type-sans-d-s-bold-tight-ls:.112px;
+  --type-sans-d-xs-reg-normal-fs:12px; --type-sans-d-xs-reg-normal-lh:16px; --type-sans-d-xs-reg-normal-ls:.11px;
+  --type-sans-d-xs-bold-normal-fs:12px; --type-sans-d-xs-bold-normal-lh:16px; --type-sans-d-xs-bold-normal-ls:0px;
+  --type-sans-m-m-reg-loose-fs:15px;   --type-sans-m-m-reg-loose-lh:22px;   --type-sans-m-m-reg-loose-ls:.15px;
+  --type-sans-m-m-bold-tight-fs:15px;  --type-sans-m-m-bold-tight-lh:18px;  --type-sans-m-m-bold-tight-ls:.15px;
+  --type-sans-m-s-reg-normal-fs:12px;  --type-sans-m-s-reg-normal-lh:18px;  --type-sans-m-s-reg-normal-ls:.12px;
+  --type-sans-d-3xl-bold-normal-fs:64px; --type-sans-d-3xl-bold-normal-lh:64px; --type-sans-d-3xl-bold-normal-ls:-.96px;
+  --type-sans-d-xl-bold-normal-fs:28px; --type-sans-d-xl-bold-normal-lh:36px; --type-sans-d-xl-bold-normal-ls:-.28px;
+  --type-sans-m-xl-bold-normal-fs:24px; --type-sans-m-xl-bold-normal-lh:26px; --type-sans-m-xl-bold-normal-ls:.048px;
+  --type-serif-d-2xl-fs:45px; --type-serif-d-2xl-lh:48px; --type-serif-d-2xl-ls:-.9px;
+  --type-serif-d-xl-fs:32px;  --type-serif-d-xl-lh:36px;  --type-serif-d-xl-ls:-.32px;
+  --type-serif-d-l-fs:21px;   --type-serif-d-l-lh:32px;   --type-serif-d-l-ls:-.21px;
+  --type-serif-t-2xl-fs:32px; --type-serif-t-2xl-lh:34px; --type-serif-t-2xl-ls:-.64px;
+  --type-serif-t-xl-fs:24px;  --type-serif-t-xl-lh:28px;  --type-serif-t-xl-ls:-.24px;
+  --type-serif-m-l-fs:16px; --type-serif-m-l-lh:24px; --type-serif-m-l-ls:-.16px;
+  --type-serif-m-2xl-fs:20px; --type-serif-m-2xl-lh:22px; --type-serif-m-2xl-ls:-.2px;
+
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media screen and (max-width:768px){ :root{ --container-pad:1rem; } }
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;
+  background:var(--color-surface-primary);
+  color:var(--color-text-primary);
+  font-family:var(--font-sans);
+  font-size:var(--type-sans-d-m-reg-loose-fs);
+  line-height:var(--type-sans-d-m-reg-loose-lh);
+  letter-spacing:var(--type-sans-d-m-reg-loose-ls);
+  font-variation-settings:"opsz" 32;
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-color:var(--color-text-weak);text-decoration-thickness:1px;text-underline-offset:4px}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+/* focus-visible isn't defined by the system (§10) — local, uses the one accent */
+:focus-visible{outline:2px solid var(--color-game-ink);outline-offset:2px}
+/* headings get focus programmatically on screen change (for screen readers) — no ring for that */
+h1[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Language switch: the host page provides the title bar, so the game carries only this quiet toggle */
+.topbar{display:flex;justify-content:flex-end;margin:-.75rem -.5rem .25rem 0}
+.lang{display:flex;gap:.25rem}
+.lang button{background:none;border:0;min-width:40px;min-height:40px;padding:0 .5rem;font-weight:600;font-size:var(--type-sans-d-xs-bold-normal-fs);line-height:var(--type-sans-d-xs-bold-normal-lh);letter-spacing:var(--type-sans-d-xs-bold-normal-ls);color:var(--color-text-tertiary);cursor:pointer;border-bottom:2px solid transparent}
+.lang button[aria-pressed="true"]{color:var(--color-text-primary);border-bottom-color:var(--color-game-ink)}
+.home-link{display:inline;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;cursor:pointer}
+.home-link:hover{text-decoration:underline;text-decoration-color:var(--color-text-weak);text-decoration-thickness:1px;text-underline-offset:4px}
+.home-crumb{margin:0 0 1rem;color:var(--color-text-tertiary);font-weight:600;font-size:var(--type-sans-d-s-bold-tight-fs);line-height:var(--type-sans-d-s-bold-tight-lh);letter-spacing:var(--type-sans-d-s-bold-tight-ls)}
+.home-crumb .home-link:hover{color:var(--color-text-primary)}
+/* Inline confirmations (a browser confirm() can be blocked inside the site's frame) */
+.inline-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin:0 0 1.5rem;padding:1rem 1.5rem;border-radius:var(--radius-l);background:var(--color-surface-secondary)}
+.inline-bar p{flex:1 1 16rem;margin:0}
+.inline-bar .btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.inline-bar.lost{border-left:3px solid var(--color-signal-adjust)}
+.inline-bar strong{font-weight:600}
+
+main{max-width:var(--game-width);margin:0 auto;padding:40px var(--container-pad) 80px}
+
+/* Buttons — always pills, 1.5rem side padding (§8) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:0 1.5rem;border:1px solid var(--color-border);border-radius:var(--radius-round);background:transparent;color:var(--color-text-primary);font-family:var(--font-sans);font-weight:600;font-size:var(--type-sans-d-s-bold-tight-fs);line-height:var(--type-sans-d-s-bold-tight-lh);letter-spacing:var(--type-sans-d-s-bold-tight-ls);text-decoration:none;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.btn:hover{text-decoration:none;background:var(--color-surface-secondary-hover);border-color:var(--color-border-secondary)}
+.btn:active{background:var(--color-surface-secondary-active)}
+.btn.primary{background:var(--color-surface-inverse);border-color:var(--color-surface-inverse);color:var(--color-text-inverse)}
+.btn.primary:hover{background:color-mix(in srgb,var(--color-surface-inverse) 88%,var(--color-game-ink))}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+
+/* ---------- Landing ---------- */
+.landing{max-width:42rem}
+.hero-title{font-family:var(--font-sans);font-weight:600;font-size:var(--type-sans-d-3xl-bold-normal-fs);line-height:var(--type-sans-d-3xl-bold-normal-lh);letter-spacing:var(--type-sans-d-3xl-bold-normal-ls);margin:0 0 1rem}
+/* Words start hidden under a censor's bar that lifts away — shared with the timeline game */
+.redact{position:relative;display:inline-block}
+.redact::after{content:"";position:absolute;left:-.04em;right:-.04em;top:.12em;bottom:.02em;border-radius:var(--radius-s);background:var(--color-surface-inverse);transform-origin:right center;animation:lift .4s cubic-bezier(.03,.96,.52,.98) forwards;animation-delay:calc(.5s + var(--i) * .25s)}
+.no-anim .redact::after{display:none}
+@keyframes lift{to{transform:scaleX(0)}}
+.hero-kicker{font-family:var(--font-serif);font-weight:400;font-size:var(--type-serif-d-l-fs);line-height:var(--type-serif-d-l-lh);letter-spacing:var(--type-serif-d-l-ls);color:var(--color-text-secondary);margin:0 0 1.5rem}
+.intro{max-width:34em;margin:0}
+/* A loose hand of cards: backs and covers, overlapping like the system's stacked avatars */
+.hero-cards{display:flex;margin:80px 0 0;padding-left:.5rem}
+.mini{width:96px;aspect-ratio:2/3;flex:none;margin-left:-1.25rem;border-radius:var(--radius-s);overflow:hidden;background:var(--color-surface-tertiary);transform:rotate(var(--r));box-shadow:0 5px 10px -5px var(--alpha-black-20);outline:4px solid var(--color-surface-primary)}
+.mini:first-child{margin-left:0}
+.mini img{display:block;width:100%;height:100%;object-fit:cover}
+.mini.cover img{object-fit:contain;background:var(--color-surface-secondary)}
+@media screen and (max-width:576px){.mini{width:72px}.mini:nth-child(n+5){display:none}}
+
+/* Section headings: serif 2xl */
+.rules h1,.levels h1,.end-head h1{font-family:var(--font-serif);font-weight:400;font-size:var(--type-serif-d-2xl-fs);line-height:var(--type-serif-d-2xl-lh);letter-spacing:var(--type-serif-d-2xl-ls);margin:0 0 1.5rem}
+
+/* ---------- Rules ---------- */
+.rules-body{display:grid;grid-template-columns:minmax(0,38rem) minmax(0,1fr);gap:40px;align-items:start}
+.rules-text{max-width:38rem}
+@media screen and (max-width:991px){.rules-body{grid-template-columns:1fr}.rules-demo{order:-1}}
+.rules-demo{position:sticky;top:calc(1.5rem + env(safe-area-inset-top,0px))}
+@media screen and (max-width:991px){.rules-demo{position:static}}
+.rules-intro{font-family:var(--font-serif);font-weight:400;font-size:var(--type-serif-d-l-fs);line-height:var(--type-serif-d-l-lh);letter-spacing:var(--type-serif-d-l-ls);margin:0 0 2.5rem}
+.rules-steps{font-family:var(--font-serif);font-weight:400;font-size:var(--type-serif-d-xl-fs);line-height:var(--type-serif-d-xl-lh);letter-spacing:var(--type-serif-d-xl-ls);margin:0 0 .75rem}
+.help-panel .rules-steps{font-family:var(--font-sans);font-weight:600;font-size:var(--type-sans-d-m-bold-loose-fs);line-height:var(--type-sans-d-m-bold-loose-lh);letter-spacing:var(--type-sans-d-m-bold-loose-ls);margin:0 0 .25rem}
+.help-panel .rules-intro{margin-bottom:2rem}
+.rule-list{list-style:none;margin:0;padding:0;counter-reset:r}
+.rule-list li{counter-increment:r;display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;padding:1rem 0;border-top:1px solid var(--color-border)}
+.rule-list li::before{content:counter(r);font-family:var(--font-serif);font-size:var(--type-serif-d-l-fs);line-height:var(--type-sans-d-m-reg-loose-lh);letter-spacing:var(--type-serif-d-l-ls);color:var(--color-text-tertiary)}
+html:not(.kbd-user) .kbd-note{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.kbd-note{color:var(--color-text-tertiary);font-size:var(--type-sans-d-s-reg-loose-fs);line-height:var(--type-sans-d-s-reg-loose-lh);letter-spacing:var(--type-sans-d-s-reg-loose-ls);border-top:1px solid var(--color-border);padding-top:1rem;margin:0}
+
+/* How-to demo: four real cards on a small table; a step sequencer (JS) moves a hand and turns cards */
+.demo{background:var(--color-surface-secondary);border-radius:var(--radius-l);padding:1.5rem}
+.demo-stage{position:relative;transition:opacity .3s ease}
+.demo-stage.fade{opacity:0}
+.demo-table{display:grid;grid-template-columns:repeat(4,1fr);gap:4%;padding:2% 0 6%}
+.demo-table .mcard{cursor:default}
+.d-hand{position:absolute;width:15%;aspect-ratio:1;margin:-2% 0 0 -6%;opacity:0;pointer-events:none;z-index:3;transition:left .6s cubic-bezier(.45,0,.25,1),top .6s cubic-bezier(.45,0,.25,1),opacity .25s ease}
+.d-hand svg{width:100%;height:100%;fill:var(--color-surface-primary);stroke:var(--color-text-primary);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+.d-hand.show{opacity:1}
+.d-hand.press svg{transform:scale(.88) translateY(4%)}
+.demo-foot{display:flex;align-items:flex-start;gap:1rem;margin-top:1rem}
+.demo-caption{flex:1;margin:0;min-height:2lh;color:var(--color-text-secondary);font-size:var(--type-sans-d-s-reg-loose-fs);line-height:var(--type-sans-d-s-reg-loose-lh);letter-spacing:var(--type-sans-d-s-reg-loose-ls)}
+.demo-caption ol{margin:0;padding-left:1.1rem}
+.demo-toggle{flex:none;background:none;border:0;padding:0;color:var(--color-text-tertiary);cursor:pointer;text-decoration:underline;text-decoration-color:var(--color-text-weak);text-underline-offset:4px;font-size:var(--type-sans-d-s-reg-tight-fs);line-height:var(--type-sans-d-s-reg-loose-lh)}
+.demo-toggle:hover{color:var(--color-text-primary)}
+@media (prefers-reduced-motion:reduce){.demo-toggle{display:none}}
+
+/* ---------- Levels ---------- */
+.levels{max-width:44rem}
+.drawers{list-style:none;margin:0;padding:0}
+.drawer{display:grid;grid-template-columns:3rem 1fr auto;align-items:baseline;gap:1rem;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--color-border);padding:1.5rem 0;cursor:pointer}
+.drawer.locked{cursor:default}
+.drawer.locked .drawer-title,.drawer.locked .drawer-no{color:var(--color-text-tertiary)}
+.drawer.locked:hover .drawer-title{text-decoration:none}
+.drawer .lock-note{display:block;margin-top:.25rem;color:var(--color-text-secondary)}
+.phone-note{margin:1.5rem 0 0;padding-top:1rem;border-top:1px solid var(--color-border);color:var(--color-text-secondary);font-size:var(--type-sans-d-s-reg-loose-fs);line-height:var(--type-sans-d-s-reg-loose-lh);letter-spacing:var(--type-sans-d-s-reg-loose-ls)}
+.end-head .phone-note{border-top:0;padding-top:0}
+.drawer:hover .drawer-title{text-decoration:underline;text-decoration-color:var(--color-text-weak);text-decoration-thickness:1px;text-underline-offset:4px}
+.drawer-no{font-family:var(--font-serif);font-size:var(--type-serif-d-l-fs);line-height:var(--type-serif-d-l-lh);letter-spacing:var(--type-serif-d-l-ls);color:var(--color-text-tertiary)}
+.drawer-title{display:block;font-family:var(--font-serif);font-size:var(--type-serif-d-xl-fs);line-height:var(--type-serif-d-xl-lh);letter-spacing:var(--type-serif-d-xl-ls)}
+.drawer .meta{margin-top:.5rem}
+/* §8 metadata row with dot separators */
+.meta{display:flex;align-items:center;flex-wrap:wrap;margin:0;font-size:var(--type-sans-d-s-reg-tight-fs);line-height:var(--type-sans-d-s-reg-tight-lh);letter-spacing:var(--type-sans-d-s-reg-tight-ls);color:var(--color-text-tertiary)}
+.meta .item::after{content:"";display:inline-block;width:2px;height:2px;background:var(--color-text-weak);border-radius:var(--radius-round);margin:auto .5rem;vertical-align:middle}
+.meta .item:last-child::after{content:none}
+/* Stamp — a game element shared with the timeline game */
+.stamp{display:inline-block;transform:rotate(-6deg);border:2px solid var(--color-signal-correct);border-radius:var(--radius-s);color:var(--color-signal-correct);padding:.25rem .5rem;font-weight:600;font-size:var(--type-sans-d-xs-bold-normal-fs);line-height:var(--type-sans-d-xs-bold-normal-lh);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+/* ---------- Game ---------- */
+/* The header sticks to the top, so the clock stays in view when a big table scrolls */
+.game-head{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;margin:0 0 1.5rem;padding:.75rem 0;border-bottom:1px solid var(--color-border);background:var(--color-surface-primary)}
+.round-name{font-family:var(--font-sans);font-weight:600;font-size:var(--type-sans-d-xl-bold-normal-fs);line-height:var(--type-sans-d-xl-bold-normal-lh);letter-spacing:var(--type-sans-d-xl-bold-normal-ls);margin:0}
+.head-meta{display:flex;align-items:center;gap:1rem}
+.timer{min-width:3.6em;text-align:right;font-weight:600;font-size:var(--type-sans-d-xl-bold-normal-fs);line-height:var(--type-sans-d-xl-bold-normal-lh);letter-spacing:var(--type-sans-d-xl-bold-normal-ls);font-variant-numeric:tabular-nums;transition:color .2s ease}
+.timer.idle{color:var(--color-text-tertiary)}
+.timer.warn{color:var(--color-signal-adjust)}
+.help-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px -8px -8px -.25rem;padding:0;border:0;border-radius:var(--radius-round);background:none;color:var(--color-text-tertiary);cursor:pointer}
+.help-btn:hover{color:var(--color-text-primary)}
+.help-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.game-hint{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;min-height:18px;margin:0 0 1rem;color:var(--color-text-tertiary);font-size:var(--type-sans-d-s-reg-tight-fs);line-height:var(--type-sans-d-s-reg-tight-lh);letter-spacing:var(--type-sans-d-s-reg-tight-ls)}
+
+/* The table: columns and card width are set by fitTable() so the whole table fits the screen */
+.table{position:relative;list-style:none;margin:0 auto;padding:0;display:grid;gap:var(--gap,10px);justify-content:center}
+.table li{display:block;position:relative}
+.game-hint .count{color:var(--color-text-primary);font-weight:600;font-variant-numeric:tabular-nums}
+.hint-skip{background:none;border:0;padding:0;color:var(--color-text-secondary);cursor:pointer;text-decoration:underline;text-decoration-color:var(--color-text-weak);text-underline-offset:4px;font:inherit}
+.hint-skip:hover{color:var(--color-text-primary)}
+/* Opening sequence: cards travel as whole <li>s, so the card's own turn (on .mc-inner) still works */
+.table.intro li{will-change:transform}
+.table.no-anim .mc-inner{transition:none}
+
+/* A card: a button holding two faces that turn around the vertical axis */
+.mcard{display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;background:none;cursor:pointer;perspective:900px;border-radius:var(--radius-s)}
+.mcard:focus-visible{outline-offset:3px}
+.mc-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.mcard.open .mc-inner{transform:rotateY(180deg)}
+.mc-face{position:absolute;inset:0;display:block;overflow:hidden;border-radius:var(--radius-s);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 10px -5px var(--alpha-black-20);transition:box-shadow .2s ease,opacity .2s ease}
+.mc-face img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.mc-back{background:var(--color-surface-tertiary)}
+.mc-back img{object-fit:cover;transition:transform .2s ease-in-out}
+/* Covers are never cropped (§8 "Картинки"): contain on the card surface */
+.mc-front{transform:rotateY(180deg);background:var(--color-surface-secondary)}
+.mc-front img{object-fit:contain}
+/* §8 hover-zoom: the back image moves inside a still frame */
+.mcard:not(.open):hover .mc-back img{transform:scale(1.05)}
+.mcard:not(.open):hover .mc-back{box-shadow:0 5px 15px 0 var(--color-overlay)}
+.mcard.wrong .mc-front{box-shadow:0 0 0 2px var(--color-signal-adjust),0 5px 10px -5px var(--alpha-black-20)}
+.mcard.matched{cursor:default}
+.mcard.matched .mc-front{box-shadow:0 0 0 2px var(--color-signal-correct),0 5px 10px -5px var(--alpha-black-20)}
+.mcard.missed{cursor:default}
+.mcard.missed .mc-front img{opacity:.45}
+.table.locked .mcard{cursor:default}
+
+/* Rules panel during play: slides in from the right; the clock keeps running */
+html.help-open{overflow:hidden}
+.help-scrim{position:fixed;inset:0;z-index:50;background:var(--color-overlay)}
+.help-panel{position:fixed;top:0;right:0;bottom:0;z-index:51;display:flex;flex-direction:column;width:min(36rem,calc(100vw - 2.5rem));background:var(--color-surface-primary);box-shadow:-5px 0 15px 0 var(--alpha-black-20);overflow-y:auto;overscroll-behavior:contain;padding:calc(1.5rem + env(safe-area-inset-top,0px)) 2rem calc(2rem + env(safe-area-inset-bottom,0px))}
+.help-panel:focus{outline:none}
+.help-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem}
+.help-top h2{margin:0;font-family:var(--font-serif);font-weight:400;font-size:var(--type-serif-d-xl-fs);line-height:var(--type-serif-d-xl-lh);letter-spacing:var(--type-serif-d-xl-ls)}
+.help-close{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-right:-10px;padding:0;border:0;border-radius:var(--radius-round);background:none;color:var(--color-text-secondary);cursor:pointer}
+.help-close:hover{color:var(--color-text-primary);background:var(--color-surface-secondary-hover)}
+.help-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.help-clock{margin:0 0 1.5rem;color:var(--color-text-tertiary);font-size:var(--type-sans-d-s-reg-tight-fs);line-height:var(--type-sans-d-s-reg-tight-lh)}
+.help-scrim.in{animation:reveal .25s ease}
+.help-panel.in{animation:slide-in .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide-in{from{transform:translateX(100%)}to{transform:none}}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+
+/* ---------- End (win): result, then every book from the game ---------- */
+.end-head{max-width:44rem;margin-bottom:40px}
+.score{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:0 0 1rem}
+.score-num{font-family:var(--font-serif);font-size:var(--type-serif-d-2xl-fs);line-height:var(--type-serif-d-2xl-lh);letter-spacing:var(--type-serif-d-2xl-ls);font-variant-numeric:tabular-nums}
+.books h2{font-family:var(--font-serif);font-weight:400;font-size:var(--type-serif-d-xl-fs);line-height:var(--type-serif-d-xl-lh);letter-spacing:var(--type-serif-d-xl-ls);margin:0 0 .5rem;border-bottom:1px solid var(--color-border);padding-bottom:.75rem}
+.fine{margin:0 0 1.5rem;color:var(--color-text-tertiary);font-size:var(--type-sans-d-s-reg-loose-fs);line-height:var(--type-sans-d-s-reg-loose-lh);letter-spacing:var(--type-sans-d-s-reg-loose-ls)}
+.book-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.5rem}
+/* each book is a button: the cover zooms inside a still frame on hover (§8), only the title underlines */
+.book-btn{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.book .pic{display:block;aspect-ratio:2/3;border-radius:var(--radius-s);overflow:hidden;background:var(--color-surface-secondary);box-shadow:0 5px 10px -5px var(--alpha-black-20);transition:box-shadow .2s ease}
+.book .pic img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .2s ease-in-out}
+.book-btn:hover .pic{box-shadow:0 5px 15px 0 var(--color-overlay)}
+.book-btn:hover .pic img{transform:scale(1.05)}
+.book-title{display:block;margin:.75rem 0 .25rem;font-family:var(--font-serif);font-weight:400;font-size:var(--type-serif-m-l-fs);line-height:var(--type-serif-m-l-lh);letter-spacing:var(--type-serif-m-l-ls);color:var(--color-text-primary)}
+.book-btn:hover .book-title{text-decoration:underline;text-decoration-color:var(--color-text-weak);text-decoration-thickness:1px;text-underline-offset:4px}
+.book-author{display:block;color:var(--color-text-tertiary);font-size:var(--type-sans-d-s-reg-tight-fs);line-height:var(--type-sans-d-s-reg-tight-lh);letter-spacing:var(--type-sans-d-s-reg-tight-ls)}
+.books-foot{margin-top:40px;padding-top:1.5rem;border-top:1px solid var(--color-border);display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem}
+.books-foot p{margin:0;flex:1 1 18rem;color:var(--color-text-secondary)}
+/* Book dialog: a card over a scrim; on phones it becomes a sheet from the bottom */
+html.book-open{overflow:hidden}
+.book-scrim{position:fixed;inset:0;z-index:50;background:var(--color-overlay);animation:reveal .2s ease}
+.book-dialog{position:fixed;z-index:51;left:50%;top:50%;transform:translate(-50%,-50%);width:min(44rem,calc(100vw - 2.5rem));max-height:calc(100vh - 4rem);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.5rem;padding:1.5rem;border-radius:var(--radius-l);background:var(--color-surface-primary);box-shadow:0 88px 17.5px rgba(0,0,0,.01),0 50px 15px rgba(0,0,0,.03),0 22px 11px rgba(0,0,0,.05),0 6px 6px rgba(0,0,0,.06);animation:reveal .2s ease}
+.book-dialog:focus{outline:none}
+.book-dialog .pic{display:block;aspect-ratio:2/3;border-radius:var(--radius-s);overflow:hidden;background:var(--color-surface-secondary);box-shadow:0 5px 10px -5px var(--alpha-black-20)}
+.book-dialog .pic img{display:block;width:100%;height:100%;object-fit:contain}
+.book-dialog h2{margin:0 2.5rem .25rem 0;font-family:var(--font-serif);font-weight:400;font-size:var(--type-serif-d-xl-fs);line-height:var(--type-serif-d-xl-lh);letter-spacing:var(--type-serif-d-xl-ls)}
+.book-dialog .bd-author{margin:0 0 .75rem;font-weight:600}
+.book-dialog .meta{margin:0 0 1rem;padding-bottom:1rem;border-bottom:1px solid var(--color-border)}
+.book-dialog .bd-text{margin:0 0 1.5rem}
+.book-dialog .help-close{position:absolute;top:.75rem;right:.75rem;margin:0}
+
+/* ---- Tablet / mobile for books (desktop-first) ---- */
+@media screen and (max-width:1199px){.book-dialog h2{font-size:var(--type-serif-t-xl-fs);line-height:var(--type-serif-t-xl-lh);letter-spacing:var(--type-serif-t-xl-ls)}}
+@media screen and (max-width:768px){
+  .book-dialog{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:88vh;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;padding:1.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px));border-radius:var(--radius-l) var(--radius-l) 0 0;animation:sheet-up .25s cubic-bezier(.17,.67,.09,.97)}
+  .book-dialog h2{font-size:var(--type-serif-m-2xl-fs);line-height:var(--type-serif-m-2xl-lh);letter-spacing:var(--type-serif-m-2xl-ls)}
+  .book-dialog .bd-body{display:contents}
+  .book-dialog .bd-head{grid-column:2}
+  .book-dialog .bd-rest{grid-column:1 / -1}
+  .book-title{font-size:var(--type-serif-m-l-fs)}
+  .book-author{font-size:var(--type-sans-m-s-reg-normal-fs);line-height:var(--type-sans-m-s-reg-normal-lh)}
+}
+@keyframes sheet-up{from{transform:translateY(100%)}to{transform:none}}
+
+/* ---- Tablet (<1200, token tier "t") ---- */
+@media screen and (max-width:1199px){
+  .rules h1,.levels h1,.end-head h1,.score-num{font-size:var(--type-serif-t-2xl-fs);line-height:var(--type-serif-t-2xl-lh);letter-spacing:var(--type-serif-t-2xl-ls)}
+  .drawer-title,.books h2,.rules-steps{font-size:var(--type-serif-t-xl-fs);line-height:var(--type-serif-t-xl-lh);letter-spacing:var(--type-serif-t-xl-ls)}
+}
+/* ---- Mobile (<768, token tier "m") ---- */
+@media screen and (max-width:768px){
+  main{padding-top:24px}
+  .round-name,.timer{font-size:var(--type-sans-m-xl-bold-normal-fs);line-height:var(--type-sans-m-xl-bold-normal-lh);letter-spacing:var(--type-sans-m-xl-bold-normal-ls)}
+  .round-name{flex:1 1 100%}
+  .game-head{gap:.25rem 1rem}
+  .head-meta{flex:1;justify-content:space-between}
+  .drawer-title,.books h2,.rules-steps{font-size:var(--type-serif-m-2xl-fs);line-height:var(--type-serif-m-2xl-lh);letter-spacing:var(--type-serif-m-2xl-ls)}
+  .drawer-no{font-size:var(--type-serif-m-2xl-fs);line-height:var(--type-serif-m-2xl-lh)}
+  .drawer{grid-template-columns:2rem 1fr}
+  .drawer .stamp{grid-column:2;justify-self:start}
+  .hero-kicker,.rules-intro{font-size:var(--type-serif-m-l-fs);line-height:var(--type-serif-m-l-lh);letter-spacing:var(--type-serif-m-l-ls)}
+  .help-panel{width:100vw;box-shadow:none;padding-inline:1.25rem}
+  .help-top h2{font-size:var(--type-serif-m-2xl-fs);line-height:var(--type-serif-m-2xl-lh);letter-spacing:var(--type-serif-m-2xl-ls)}
+  .help-panel .rules-steps{font-size:var(--type-sans-m-m-bold-tight-fs);line-height:var(--type-sans-m-m-bold-tight-lh);letter-spacing:var(--type-sans-m-m-bold-tight-ls)}
+  body,.intro{font-size:var(--type-sans-m-m-reg-loose-fs);line-height:var(--type-sans-m-m-reg-loose-lh);letter-spacing:var(--type-sans-m-m-reg-loose-ls)}
+  .meta,.fine,.kbd-note,.game-hint,.book p,.help-clock{font-size:var(--type-sans-m-s-reg-normal-fs);line-height:var(--type-sans-m-s-reg-normal-lh);letter-spacing:var(--type-sans-m-s-reg-normal-ls)}
+  .book-list{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:1rem}
+  .inline-bar{padding:1rem}
+}
+
+/* Reduced motion: no turning, no sliding — cards swap faces instantly (§8: required) */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .redact::after{display:none}
+  .mcard.open .mc-inner{transform:none}
+  .mc-front{transform:none;opacity:0}
+  .mcard.open .mc-front{opacity:1}
+  .mcard.open .mc-back{opacity:0}
+  .mcard:not(.open):hover .mc-back img{transform:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar" id="topbar"></div>
+  <div id="app"></div>
+</main>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<!-- =====================================================================
+     SETTINGS — the things most likely to change live here.
+     ===================================================================== -->
+<script>
+const CONFIG = {
+  cardBack: "card_back.webp",        // the back of every card (a placeholder for now)
+  coverDir: "covers/",
+  // Levels: number of pairs and the time limit in seconds.
+  // The limits are a starting point — adjust after playtesting
+  // (aim for roughly the 70th–80th percentile of finishing times).
+  levels: [
+    { id: "easy",   pairs: 10, seconds: 75,  preview: 4 },   // 20 cards: 5×4
+    { id: "medium", pairs: 16, seconds: 120, preview: 5 },   // 32 cards: 8×4
+    { id: "hard",   pairs: 24, seconds: 180, preview: 6 }    // 48 cards: 12×4 or 8×6
+  ],
+  // Pair counts are chosen so the cards always fill whole rows (the table only uses
+  // column counts that divide the number of cards).
+  // preview: seconds all covers are shown face up before the cards are shuffled and dealt
+  mismatchMs: 700,       // how long two different covers stay open
+  warnSeconds: 10,       // the clock turns red for the last N seconds
+  archiveUrl: "https://tamizdatproject.org/publications/tamizdat/",   // the whole archive, linked from the win screen
+  booksOnLose: false,    // show the books list after a lost game too
+  // Phones get a taste of the game: only these levels; the rest are shown locked,
+  // "on a computer or tablet". A phone = the device screen's shorter side is below phoneMaxSide
+  // (the device, not the window, so a narrow laptop window still gets every level).
+  phoneLevels: ["easy"],
+  phoneMaxSide: 600
+};
+</script>
+
+<!-- =====================================================================
+     BOOKS — one entry per cover image, from the Tamizdat Project archive
+     (https://tamizdatproject.org/publications/tamizdat/). Author, title, place,
+     publisher and year are copied from each book's archive record; the short
+     descriptions are our own. `url` is the book's page in the archive.
+     ===================================================================== -->
+<script>
+const ARCHIVE_BASE = "https://tamizdatproject.org";
+const BOOKS = {
+  "1653883cf2818a503664ae1a712b8569c2cee506-9457710d-320w.webp": {
+    url: "/publications/poems/", year: "1969",
+    place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
+    ru: { title: "Стихи", author: "Наталья Горбаневская",
+      text: "Сборник поэтессы и правозащитницы, одной из участниц демонстрации на Красной площади 25 августа 1968 года против ввода войск в Чехословакию." },
+    en: { title: "Stikhi (Poems)", author: "Natalia Gorbanevskaya",
+      text: "A collection by the poet and human-rights activist who took part in the Red Square protest of 25 August 1968 against the invasion of Czechoslovakia." }
+  },
+  "64316d4dd1bc0cbf9424cd10ac1c3f6a4733fe1b-3e081b7a-320w.webp": {
+    url: "/publications/fever-and-other-new-poems/", year: "1969",
+    place: { ru: "Лондон", en: "London" }, publisher: { ru: "Peter Owen", en: "Peter Owen" },
+    ru: { title: "Fever and Other New Poems", author: "Белла Ахмадулина",
+      text: "Стихи Беллы Ахмадулиной в английском переводе Джеффри Даттона и Игоря Межакова-Корякина, с предисловием Евгения Евтушенко." },
+    en: { title: "Fever and Other New Poems", author: "Bella Akhmadulina",
+      text: "Bella Akhmadulina’s poems in English, translated by Geoffrey Dutton and Igor Mezhakoff-Koriakin, with an introduction by Yevgeny Yevtushenko." }
+  },
+  "78aff1be343a693d0f4e670c57e1708bf2eeb3f1-ffa0b481-320w.webp": {
+    url: "/publications/sandro-chegem-eng/", year: "1983",
+    place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Vintage", en: "Vintage" },
+    ru: { title: "Sandro of Chegem", author: "Фазиль Искандер",
+      text: "Английский перевод плутовского эпоса об абхазском селе Чегем и его обаятельном хитреце дяде Сандро. На родине роман печатался с цензурными сокращениями, полный текст вышел на Западе." },
+    en: { title: "Sandro of Chegem", author: "Fazil Iskander",
+      text: "A picaresque epic of the Abkhazian village of Chegem and its charming trickster, Uncle Sandro. At home the novel appeared only in a censored version; the full text was published in the West." }
+  },
+  "84aab304d109fae14cd5eb5723f9d3a48c30d4d7-59878c38-320w.webp": {
+    url: "/publications/008b0dc996bc-the-heart-of-a-dog/", year: "1968",
+    place: null, publisher: { ru: "Flegon Press", en: "Flegon Press" },
+    ru: { title: "Собачье сердце", author: "Михаил Булгаков",
+      text: "Повесть 1925 года, запрещённая в СССР, в лондонском журнале «Студент» — одна из первых её публикаций. На родине «Собачье сердце» напечатали только в 1987 году." },
+    en: { title: "Sobach’e serdtse (Heart of a Dog)", author: "Mikhail Bulgakov",
+      text: "Bulgakov’s 1925 novella, banned in the USSR, in the London magazine Student — one of its first appearances in print. At home it was not published until 1987." }
+  },
+  "blondin-obeego-tsveta_image_fbatrie-ef931e0c-300w.webp": {
+    url: "/publications/blondin-obeego-tsveta/", year: "1975",
+    place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "Ardis", en: "Ardis" },
+    ru: { title: "Блондин обеего цвета", author: "Владимир Марамзин",
+      text: "Повесть ленинградского прозаика, вышедшая в Ardis в год его вынужденной эмиграции — после ареста за составление самиздатского собрания стихов Иосифа Бродского." },
+    en: { title: "Blondin obeego tsveta (A Blond of Both Colours)", author: "Vladimir Maramzin",
+      text: "A novella by the Leningrad writer, published by Ardis the year he was forced to emigrate, after his arrest for compiling a samizdat collection of Joseph Brodsky’s poems." }
+  },
+  "compagni_entra_la_corte_-_siniavsky-fa279532-320w.webp": {
+    url: "/publications/compagni-entra-la-corte/", year: "1960",
+    place: { ru: "Милан", en: "Milan" }, publisher: { ru: "Il Saggiatore", en: "Il Saggiatore" },
+    ru: { title: "Compagni, entra la corte («Суд идёт»)", author: "Андрей Синявский (Абрам Терц)",
+      text: "Итальянский перевод повести, которую Синявский тайно переправил на Запад под псевдонимом Абрам Терц. Эти публикации привели его на скамью подсудимых — на процесс Синявского и Даниэля 1966 года." },
+    en: { title: "Compagni, entra la corte (The Trial Begins)", author: "Andrei Sinyavsky (Abram Tertz)",
+      text: "The Italian translation of the novella Sinyavsky smuggled to the West under the pen name Abram Tertz. These publications led to the Sinyavsky–Daniel trial of 1966." }
+  },
+  "folwark_zwierzecy-16caf248-480w.webp": {
+    url: "/publications/folwark-zwierzecy/", year: "1947",
+    place: { ru: "Лондон", en: "London" }, publisher: { ru: "Wydawnictwo «Światowego Związku Polaków z Zagranicy»", en: "Wydawnictwo “Światowego Związku Polaków z Zagranicy”" },
+    ru: { title: "Folwark zwierzęcy («Скотный двор»)", author: "Джордж Оруэлл",
+      text: "Польский перевод «Скотного двора» Терезы Еленьской, изданный эмигрантами в Лондоне, с обложкой Войцеха Ястшембовского. В социалистической Польше книга была запрещена." },
+    en: { title: "Folwark zwierzęcy (Animal Farm)", author: "George Orwell",
+      text: "Teresa Jeleńska’s Polish translation of Animal Farm, published by émigrés in London with a cover by Wojciech Jastrzębowski. In communist Poland the book was banned." }
+  },
+  "image-92b79213-480w.webp": {
+    url: "/publications/none-perekrestki-sudeb/", year: "1983",
+    place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Russica", en: "Russica" },
+    ru: { title: "Перекрестки судеб", author: "Михаил Демин",
+      text: "Книга Михаила Демина (Георгия Трифонова) — писателя, прошедшего советские лагеря и в 1968 году оставшегося на Западе." },
+    en: { title: "Perekrestki sudeb (Crossroads of Fate)", author: "Mikhail Demin",
+      text: "A book by Mikhail Demin (Georgy Trifonov), a writer who had been through the Soviet camps and stayed in the West in 1968." }
+  },
+  "k-ponimaniiu-russkoi-revoliutsii_image_s-8926da12-300w.webp": {
+    url: "/publications/k-ponimaniiu-russkoi-revoliutsii/", year: "1985",
+    place: null, publisher: { ru: "Overseas Publications Interchange (OPI)", en: "Overseas Publications Interchange (OPI)" },
+    ru: { title: "К пониманию русской революции", author: "Мартин Малиа",
+      text: "Русский перевод книги американского историка об истоках и природе русской революции, изданный для читателей по ту сторону железного занавеса." },
+    en: { title: "K ponimaniiu russkoi revoliutsii (Understanding the Russian Revolution)", author: "Martin Malia",
+      text: "A Russian translation of the American historian’s book on the origins and nature of the Russian Revolution, published for readers behind the Iron Curtain." }
+  },
+  "korzhavin_spleteniia-bf43d65e-480w.webp": {
+    url: "/publications/spleteniia/", year: "1981",
+    place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
+    ru: { title: "Сплетения", author: "Наум Коржавин",
+      text: "Сборник стихов Наума Коржавина, вышедший в эмиграции: в 1973 году поэт был вынужден уехать из СССР в США." },
+    en: { title: "Spleteniia (Interweavings)", author: "Naum Korzhavin",
+      text: "A collection of poems by Naum Korzhavin, published in exile: in 1973 the poet was forced to leave the USSR for the United States." }
+  },
+  "lepkyi_bohdan_krutizh-e738e0b1-480w.webp": {
+    url: "/publications/krutizh/", year: "1941",
+    place: { ru: "Краков", en: "Kraków" }, publisher: { ru: "Ukrainischer Verlag", en: "Ukrainischer Verlag" },
+    ru: { title: "Крутіж", author: "Богдан Лепкий",
+      text: "Книга украинского писателя Богдана Лепкого, изданная в Кракове в 1941 году, в оформлении художника Эдварда Козака." },
+    en: { title: "Krutizh", author: "Bohdan Lepky",
+      text: "A book by the Ukrainian writer Bohdan Lepky, published in Kraków in 1941 and illustrated by the artist Edvard Kozak." }
+  },
+  "limonov_dnevnik_neudachnika-0f981195-480w.webp": {
+    url: "/publications/dnevnik-neudachnika/", year: "1982",
+    place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Index", en: "Index" },
+    ru: { title: "Дневник неудачника", author: "Эдуард Лимонов",
+      text: "Исповедальная проза о жизни эмигранта на дне Нью-Йорка — продолжение линии, начатой романом «Это я — Эдичка»." },
+    en: { title: "Dnevnik neudachnika (Diary of a Loser)", author: "Eduard Limonov",
+      text: "Confessional prose about an émigré’s life on the margins of New York, continuing the line of his novel It’s Me, Eddie." }
+  },
+  "metropol-literaturnyi-almanakh_image_54m-0ff9765d-300w.webp": {
+    url: "/publications/metropol-literaturnyi-almanakh/", year: "1979",
+    place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "Ardis", en: "Ardis" },
+    ru: { title: "Метрополь. Литературный альманах", author: "",
+      text: "Альманах, собранный в Москве Василием Аксёновым, Виктором Ерофеевым, Андреем Битовым, Фазилем Искандером и Евгением Поповым в обход цензуры. После громкого скандала он вышел в Ardis." },
+    en: { title: "Metropol’. Literaturnyi al’manakh", author: "",
+      text: "An anthology put together in Moscow by Vasily Aksenov, Viktor Erofeyev, Andrei Bitov, Fazil Iskander and Evgeny Popov, bypassing the censors. After a major scandal it was published by Ardis." }
+  },
+  "nabokov_drugie_berega-cd06cb87-480w.webp": {
+    url: "/publications/drugie-berega-book-1/", year: "1954",
+    place: { ru: "Анн-Арбор", en: "Ann Arbor, MI" }, publisher: { ru: "Ardis", en: "Ardis" },
+    ru: { title: "Другие берега", author: "Владимир Набоков",
+      text: "Автобиография Набокова на русском языке — переработанная версия его английских воспоминаний: детство в Петербурге, бегство из России, годы эмиграции." },
+    en: { title: "Drugie berega (Other Shores)", author: "Vladimir Nabokov",
+      text: "Nabokov’s autobiography in Russian, a reworking of his English memoir: a St Petersburg childhood, flight from Russia, years in emigration." }
+  },
+  "ni-sssr-ni-ssha_image_ojdbwh9-2ebc7aed-300w.webp": {
+    url: "/publications/ni-sssr-ni-ssha/", year: "1983",
+    place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Times Newspapers", en: "Times Newspapers" },
+    ru: { title: "Ни СССР, ни США", author: "Валентин Пруссаков",
+      text: "Книга эмигрантского журналиста Валентина Пруссакова — взгляд человека, оказавшегося между двумя мирами, советским и американским." },
+    en: { title: "Ni SSSR, ni SShA (Neither the USSR nor the USA)", author: "Valentin Prussakov",
+      text: "A book by the émigré journalist Valentin Prussakov, written by a man caught between two worlds, the Soviet and the American." }
+  },
+  "osadchy_cataract-0542ebcb-480w.webp": {
+    url: "/publications/cataract-1-2/", year: "1976",
+    place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "A Helen and Kurt Wolff Book", en: "A Helen and Kurt Wolff Book" },
+    ru: { title: "Cataract («Більмо»)", author: "Михайло Осадчий",
+      text: "Английский перевод лагерных воспоминаний украинского журналиста, арестованного в 1965 году во время волны арестов украинской интеллигенции." },
+    en: { title: "Cataract", author: "Mykhailo Osadchy",
+      text: "The camp memoir of a Ukrainian journalist arrested in 1965 during a wave of arrests of the Ukrainian intelligentsia, translated by Marco Carynnyk." }
+  },
+  "pencil-stub_image_nhlcryc-3c063bd2-300w.webp": {
+    url: "/publications/ogryzkom-karandasha-stikhi-i-proza-book-7/", year: "1971",
+    place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
+    ru: { title: "Огрызком карандаша. Стихи и проза", author: "Евгений Кушев",
+      text: "Стихи и проза молодого поэта, арестованного после демонстрации на Пушкинской площади в январе 1967 года." },
+    en: { title: "Ogryzkom karandasha (With a Pencil Stub)", author: "Evgeny Kushev",
+      text: "Poems and prose by a young poet arrested after the demonstration on Pushkin Square in January 1967." }
+  },
+  "prazdnikov-prazdnik-detskii-sbornik_imag-afd358af-300w.webp": {
+    url: "/publications/prazdnikov-prazdnik-detskii-sbornik/", year: "1984",
+    place: { ru: "Найак, Нью-Йорк", en: "Nyack, NY" }, publisher: { ru: "«Трезвон»", en: "Trezvon" },
+    ru: { title: "Праздников праздник. Детский сборник", author: "",
+      text: "Сборник для детей эмигрантского издательства «Трезвон»: тамиздат выпускал книги и для самых маленьких читателей." },
+    en: { title: "Prazdnikov prazdnik (The Feast of Feasts)", author: "",
+      text: "A children’s anthology from the émigré publisher Trezvon: tamizdat had books for its youngest readers too." }
+  },
+  "prose-and-poems_image_zt1ntn0-ab71cfaa-300w.webp": {
+    url: "/publications/proza-i-poeziia-book-7/", year: "1968",
+    place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
+    ru: { title: "Проза и поэзия", author: "Булат Окуджава",
+      text: "Избранное Окуджавы, перепечатанное из советских изданий: повесть «Будь здоров, школяр», рассказ «Промоксис» и почти двести стихотворений." },
+    en: { title: "Proza i poeziia (Prose and Poetry)", author: "Bulat Okudzhava",
+      text: "Okudzhava’s selected writings reprinted from Soviet editions: the novella Good Luck, Schoolboy, the story “Promoksis” and nearly two hundred poems." }
+  },
+  "stikhi-i-poemy-1912-1932_image_3ip02or-e494524c-300w.webp": {
+    url: "/publications/stikhi-i-poemy-1912-1932/", year: "1961",
+    place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "University of Michigan Press", en: "University of Michigan Press" },
+    ru: { title: "Стихи и поэмы 1912–1932", author: "Борис Пастернак",
+      text: "Первый том собрания сочинений Пастернака под редакцией Глеба Струве, изданного в Мичигане вскоре после истории с «Доктором Живаго» и Нобелевской премией." },
+    en: { title: "Stikhi i poemy 1912–1932 (Poems 1912–1932)", author: "Boris Pasternak",
+      text: "The first volume of Pasternak’s collected works, edited by Gleb Struve and published in Michigan soon after the Doctor Zhivago affair and the Nobel Prize." }
+  },
+  "suicide_image_cu1k0fh-bc91003d-300w.webp": {
+    url: "/publications/samoubiitsa-book-7/", year: "1980",
+    place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "Ardis", en: "Ardis" },
+    ru: { title: "Самоубийца", author: "Николай Эрдман",
+      text: "Сатирическая пьеса 1928 года о маленьком человеке, который грозится покончить с собой. Её запретили ещё на репетициях — и у Мейерхольда, и во МХАТе." },
+    en: { title: "Samoubiitsa (The Suicide)", author: "Nikolai Erdman",
+      text: "A 1928 satirical play about a little man who threatens to kill himself. It was banned while still in rehearsal, both at Meyerhold’s theatre and at the Moscow Art Theatre." }
+  },
+  "the_steel_bird_aksenov-7d41fc56-480w.webp": {
+    url: "/publications/the-steel-bird/", year: "1979",
+    place: { ru: "Мичиган", en: "Michigan" }, publisher: { ru: "Ardis", en: "Ardis" },
+    ru: { title: "The Steel Bird and Other Stories", author: "Василий Аксёнов",
+      text: "Рассказы одного из лидеров «молодой прозы» в английских переводах. Заглавная повесть «Стальная птица» в СССР так и не была напечатана." },
+    en: { title: "The Steel Bird and Other Stories", author: "Vasily Aksenov",
+      text: "Stories by a leading figure of Soviet “young prose”, in English translation. The title novella, The Steel Bird, was never published in the USSR." }
+  },
+  "tupolevskaia-sharaga_image_7chuqkv-2aeab4b1-300w.webp": {
+    url: "/publications/tupolevskaia-sharaga/", year: "1971",
+    place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
+    ru: { title: "Туполевская шарага", author: "А. Шарагин",
+      text: "Воспоминания авиаконструктора, писавшего под псевдонимом, о тюремном КБ, где в 1930–40-е годы арестованные инженеры во главе с Андреем Туполевым проектировали самолёты." },
+    en: { title: "Tupolevskaia sharaga (Tupolev’s Sharashka)", author: "A. Sharagin",
+      text: "A pseudonymous aircraft engineer’s memoir of the prison design bureau where, in the 1930s and 40s, arrested engineers led by Andrei Tupolev designed aeroplanes." }
+  },
+  "vesennii-list-a-leaf-of-spring_image_f6b-ab5c25b1-300w.webp": {
+    url: "/publications/vesennii-list-a-leaf-of-spring/", year: "1961",
+    place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Praeger", en: "Praeger" },
+    ru: { title: "Весенний лист. A Leaf of Spring", author: "Александр Есенин-Вольпин",
+      text: "Двуязычное издание стихов и «Свободного философского трактата» математика, сына Сергея Есенина. Позже Вольпин стал одним из организаторов «митинга гласности» 1965 года." },
+    en: { title: "Vesennii list. A Leaf of Spring", author: "Aleksandr Esenin-Volpin",
+      text: "A bilingual edition of poems and the “Free Philosophical Treatise” by the mathematician and son of Sergei Esenin, who later helped organise the 1965 “glasnost meeting”." }
+  },
+  "zona-zapiski-nadziratelia_image_b9hsnvn-6dcefcb9-300w.webp": {
+    url: "/publications/zona-zapiski-nadziratelia/", year: "1982",
+    place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "Hermitage", en: "Hermitage" },
+    ru: { title: "Зона. Записки надзирателя", author: "Сергей Довлатов",
+      text: "Проза Довлатова, основанная на его армейской службе в охране исправительных лагерей в Коми: лагерный мир глазами надзирателя." },
+    en: { title: "Zona. Zapiski nadziratelia (The Zone: A Prison Camp Guard’s Story)", author: "Sergei Dovlatov",
+      text: "Dovlatov’s prose drawn from his army service as a guard in the prison camps of the Komi region: the camp world seen through a guard’s eyes." }
+  }
+};
+</script>
+
+<!-- =====================================================================
+     DATA — one entry per cover. `info` is filled from the archive later:
+     info: { ru: { title, author, year, text, url }, en: { ... } }
+     ===================================================================== -->
+<script>
+const COVERS = [
+  "1653883cf2818a503664ae1a712b8569c2cee506-9457710d-320w.webp",
+  "64316d4dd1bc0cbf9424cd10ac1c3f6a4733fe1b-3e081b7a-320w.webp",
+  "78aff1be343a693d0f4e670c57e1708bf2eeb3f1-ffa0b481-320w.webp",
+  "84aab304d109fae14cd5eb5723f9d3a48c30d4d7-59878c38-320w.webp",
+  "blondin-obeego-tsveta_image_fbatrie-ef931e0c-300w.webp",
+  "compagni_entra_la_corte_-_siniavsky-fa279532-320w.webp",
+  "folwark_zwierzecy-16caf248-480w.webp",
+  "image-92b79213-480w.webp",
+  "k-ponimaniiu-russkoi-revoliutsii_image_s-8926da12-300w.webp",
+  "korzhavin_spleteniia-bf43d65e-480w.webp",
+  "lepkyi_bohdan_krutizh-e738e0b1-480w.webp",
+  "limonov_dnevnik_neudachnika-0f981195-480w.webp",
+  "metropol-literaturnyi-almanakh_image_54m-0ff9765d-300w.webp",
+  "nabokov_drugie_berega-cd06cb87-480w.webp",
+  "ni-sssr-ni-ssha_image_ojdbwh9-2ebc7aed-300w.webp",
+  "osadchy_cataract-0542ebcb-480w.webp",
+  "pencil-stub_image_nhlcryc-3c063bd2-300w.webp",
+  "prazdnikov-prazdnik-detskii-sbornik_imag-afd358af-300w.webp",
+  "prose-and-poems_image_zt1ntn0-ab71cfaa-300w.webp",
+  "stikhi-i-poemy-1912-1932_image_3ip02or-e494524c-300w.webp",
+  "suicide_image_cu1k0fh-bc91003d-300w.webp",
+  "the_steel_bird_aksenov-7d41fc56-480w.webp",
+  "tupolevskaia-sharaga_image_7chuqkv-2aeab4b1-300w.webp",
+  "vesennii-list-a-leaf-of-spring_image_f6b-ab5c25b1-300w.webp",
+  "zona-zapiski-nadziratelia_image_b9hsnvn-6dcefcb9-300w.webp"
+].map((file, i) => ({ id: i + 1, file, info: BOOKS[file] || null }));
+</script>
+
+<!-- ===================== TEXTS (both languages) ===================== -->
+<script>
+const I18N = {
+  en: {
+    docTitle: "Tamizdat from memory",
+    langGroup: "Language",
+    heroWords: ["Tamizdat", "from memory"],
+    heroSub: "Match the book covers before time runs out",
+    intro: "Tamizdat books were printed abroad and carried into the Soviet Union in secret. Their covers passed from hand to hand — and stayed in readers’ memory.\nTurn over the cards, remember where each cover lies, and find every pair before the clock stops.",
+    play: "Play",
+    howToPlay: "How to play",
+    chooseLevel: "Choose a level",
+    rulesTitle: "How to play",
+    rulesIntro: "All the cards lie face down on the table. Under each card is the cover of a tamizdat book, and every cover appears exactly twice. Your goal is to find all the pairs before the time runs out.",
+    rulesSteps: "Gameplay",
+    rules: [
+      "Before the game starts, all the covers are shown face up for a few seconds, so you know which books are on the table. Then the cards are gathered, shuffled and dealt face down.",
+      "Select a card to turn it over, then select a second one.",
+      "If the two covers are the same, the pair stays face up.",
+      "If they are different, both cards turn back after a moment. Remember where they were — you can also select the next card right away.",
+      "The clock starts when you turn over your first card. Find every pair before it reaches zero.",
+      "There are three levels: 10, 16 and 24 pairs. On a phone you can play the easy one; medium and hard are for a computer or tablet. When you win, you’ll see all the books from your game."
+    ],
+    kbdNote: "You can play with a keyboard: the arrow keys move between cards, and Enter or Space turns a card over.",
+    close: "Close",
+    helpClock: "The clock keeps running while the rules are open.",
+    levelsTitle: "Choose a level",
+    levelNames: { easy: "Easy", medium: "Medium", hard: "Hard" },
+    pairsN: n => `${n} pairs`,
+    timeLimit: s => `${fmt(s)} on the clock`,
+    best: s => `best ${s}`,
+    backStart: "Back to the start",
+    gameTitle: "Tamizdat from memory",
+    pairsFound: (n, tot) => `${n} of ${tot} pairs`,
+    timeLeft: "Time left",
+    gameHint: "Turn over two cards. The clock starts with the first one.",
+    hintPreview: "Look at the covers:",
+    skipPreview: "Start now",
+    hintShuffle: "Shuffling the cards…",
+    annPreview: s => `All the covers are face up for ${s} seconds.`,
+    annDealt: "The cards are dealt. Turn over two cards.",
+    tableLabel: "Cards",
+    cardClosed: i => `Card ${i}, face down`,
+    cardOpen: (i, c) => `Card ${i}: cover ${c}`,
+    cardMatched: (i, c) => `Card ${i}: cover ${c}, pair found`,
+    annOpen: c => `Cover ${c}.`,
+    annMatch: (n, tot) => `A pair! ${n} of ${tot}.`,
+    annMiss: "Different covers.",
+    annWarn: s => `${s} seconds left.`,
+    exitQuestion: "Back to the start? This game won’t be saved.",
+    exitYes: "Leave",
+    exitNo: "Stay",
+    lostTitle: "Time is up.",
+    lostText: (n, tot) => `You found ${n} of ${tot} pairs.`,
+    tryAgain: "Try again",
+    otherLevel: "Choose another level",
+    lockedNote: "On a computer or tablet",
+    phoneNote: "On a phone you can play the easy level. Medium and hard are waiting for you on a computer or tablet.",
+    phoneEndNote: "Medium and hard levels are waiting for you on a computer or tablet.",
+    winTitle: "You found every pair",
+    winSub: (limit, moves) => `of ${fmt(limit)} · ${moves} ${moves === 1 ? "move" : "moves"}`,
+    newBest: "New best",
+    playAgain: "Play again",
+    toArchive: "Open the tamizdat archive",
+    archiveNote: "All of these books and over 2,700 more tamizdat publications are in the Tamizdat Project archive.",
+    booksHint: "Tap a cover to read about the book.",
+    openInArchive: "Open in the archive",
+    bookDialog: "About the book",
+    booksTitle: "Books from your game",
+    booksNote: "Descriptions from the Tamizdat Project archive will appear here soon.",
+    coverAlt: c => `Cover ${c}`,
+    readMore: "Read more",
+    demoLabel: "Demonstration: how to find a pair",
+    demoSteps: [
+      "Turn over two cards.",
+      "Different covers: the cards turn back. Remember where they lie.",
+      "The same cover: the pair stays face up.",
+      "Find every pair before the time runs out."
+    ],
+    demoPause: "Pause",
+    demoPlay: "Play"
+  },
+  ru: {
+    docTitle: "Тамиздат по памяти",
+    langGroup: "Язык",
+    heroWords: ["Тамиздат", "по памяти"],
+    heroSub: "Найдите пары обложек, пока не кончилось время",
+    intro: "Книги тамиздата печатали за границей и тайно провозили в Советский Союз. Их обложки переходили из рук в руки — и оставались в памяти читателей.\nОткрывайте карточки, запоминайте, где лежит каждая обложка, и найдите все пары, пока идёт время.",
+    play: "Играть",
+    howToPlay: "Как играть",
+    chooseLevel: "Выбрать уровень",
+    rulesTitle: "Как играть",
+    rulesIntro: "Все карточки лежат на столе рубашкой вверх. Под каждой — обложка книги тамиздата, и каждая обложка встречается ровно два раза. Ваша цель — найти все пары, пока не кончилось время.",
+    rulesSteps: "Ход игры",
+    rules: [
+      "Перед началом игры все обложки на несколько секунд открываются — так вы увидите, какие книги лежат на столе. Затем карточки собираются в колоду, перемешиваются и раскладываются рубашкой вверх.",
+      "Нажмите на карточку, чтобы перевернуть её, а затем — на вторую.",
+      "Если обложки одинаковые, пара остаётся открытой.",
+      "Если разные, через мгновение обе карточки перевернутся обратно. Запомните, где они лежали, — а можно сразу нажать на следующую карточку.",
+      "Время пойдёт, как только вы откроете первую карточку. Найдите все пары, пока часы не дойдут до нуля.",
+      "Уровней три: 10, 16 и 24 пары. На телефоне доступен лёгкий уровень, средний и сложный — на компьютере или планшете. Если вы успеете, то увидите все книги из своей игры."
+    ],
+    kbdNote: "Можно играть с клавиатуры: стрелки переключают карточки, Enter или пробел переворачивают карточку.",
+    close: "Закрыть",
+    helpClock: "Пока открыты правила, время идёт.",
+    levelsTitle: "Выберите уровень",
+    levelNames: { easy: "Лёгкий", medium: "Средний", hard: "Сложный" },
+    pairsN: n => `${n} ${plural(n, "пара", "пары", "пар")}`,
+    timeLimit: s => `${fmt(s)} на всё`,
+    best: s => `лучшее ${s}`,
+    backStart: "В начало",
+    gameTitle: "Тамиздат по памяти",
+    pairsFound: (n, tot) => `${n} из ${tot} пар`,
+    timeLeft: "Осталось времени",
+    gameHint: "Откройте две карточки. Время пойдёт с первой.",
+    hintPreview: "Запомните обложки:",
+    skipPreview: "Начать сразу",
+    hintShuffle: "Карточки перемешиваются…",
+    annPreview: s => `Все обложки открыты на ${s} ${plural(s, "секунду", "секунды", "секунд")}.`,
+    annDealt: "Карточки разложены. Откройте две карточки.",
+    tableLabel: "Карточки",
+    cardClosed: i => `Карточка ${i}, закрыта`,
+    cardOpen: (i, c) => `Карточка ${i}: обложка ${c}`,
+    cardMatched: (i, c) => `Карточка ${i}: обложка ${c}, пара найдена`,
+    annOpen: c => `Обложка ${c}.`,
+    annMatch: (n, tot) => `Пара! ${n} из ${tot}.`,
+    annMiss: "Обложки разные.",
+    annWarn: s => `Осталось ${s} секунд.`,
+    exitQuestion: "Вернуться в начало? Ход игры не сохранится.",
+    exitYes: "Выйти",
+    exitNo: "Остаться",
+    lostTitle: "Время вышло.",
+    lostText: (n, tot) => `Найдено ${n} из ${tot} пар.`,
+    tryAgain: "Попробовать ещё раз",
+    otherLevel: "Выбрать другой уровень",
+    lockedNote: "На компьютере или планшете",
+    phoneNote: "На телефоне доступен лёгкий уровень. Средний и сложный ждут вас на компьютере или планшете.",
+    phoneEndNote: "Средний и сложный уровни ждут вас на компьютере или планшете.",
+    winTitle: "Все пары найдены",
+    winSub: (limit, moves) => `из ${fmt(limit)} · ${moves} ${plural(moves, "ход", "хода", "ходов")}`,
+    newBest: "Новый рекорд",
+    playAgain: "Сыграть ещё раз",
+    toArchive: "Открыть архив тамиздата",
+    archiveNote: "Эти книги и ещё более 2700 изданий тамиздата — в архиве Tamizdat Project.",
+    booksHint: "Нажмите на обложку, чтобы узнать о книге.",
+    openInArchive: "Открыть в архиве",
+    bookDialog: "О книге",
+    booksTitle: "Книги из вашей игры",
+    booksNote: "Скоро здесь появятся описания из архива Tamizdat Project.",
+    coverAlt: c => `Обложка ${c}`,
+    readMore: "Подробнее",
+    demoLabel: "Демонстрация: как найти пару",
+    demoSteps: [
+      "Откройте две карточки.",
+      "Обложки разные — карточки перевернутся обратно. Запомните, где они лежат.",
+      "Обложки одинаковые — пара остаётся открытой.",
+      "Найдите все пары, пока не кончилось время."
+    ],
+    demoPause: "Пауза",
+    demoPlay: "Смотреть"
+  }
+};
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+/* seconds → m:ss */
+function fmt(s) { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+</script>
+
+<!-- ===================== GAME LOGIC ===================== -->
+<script>
+(function () {
+  "use strict";
+  const app = document.getElementById("app");
+  const live = document.getElementById("live");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const CV = Object.fromEntries(COVERS.map(c => [c.id, c]));
+  const coverSrc = id => CONFIG.coverDir + CV[id].file;
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  const state = {
+    lang: store.get("tz-lang", null) || ((navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en"),
+    screen: "landing",
+    heroPlayed: false,
+    demoPaused: false,
+    confirmExit: false,
+    helpOpen: false,
+    helpAnim: false,
+    bookOpen: null,                    // id of the book shown in the dialog
+    best: store.get("tzm-best", {}),   // { levelId: { ms, moves } }
+    g: null                            // the current game, see newGame()
+  };
+
+  /* ---------- helpers ---------- */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const t = (key, ...a) => { const v = I18N[state.lang][key]; return typeof v === "function" ? v(...a) : v; };
+  const levelDef = id => CONFIG.levels.find(l => l.id === id);
+  function announce(msg) { live.textContent = ""; setTimeout(() => { live.textContent = msg; }, 40); }
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  /* ---------- the game ---------- */
+  let mismatchTimer = null, clockTimer = null, winTimer = null;
+
+  const isPhone = () => Math.min(screen.width, screen.height) < (CONFIG.phoneMaxSide || 0);
+  const levelOpen = id => !isPhone() || (CONFIG.phoneLevels || []).includes(id);
+  // on a phone with one open level, "another level" leads nowhere new: a note says where the others are
+  const otherLevelHtml = () => CONFIG.levels.filter(l => levelOpen(l.id)).length < 2 ? "" : `<button class="btn" data-act="levels">${esc(t("otherLevel"))}</button>`;
+
+  function newGame(levelId) {
+    if (!levelOpen(levelId)) return;
+    const lv = levelDef(levelId);
+    const picked = shuffle(COVERS.map(c => c.id)).slice(0, lv.pairs);
+    state.g = {
+      level: lv.id, pairs: lv.pairs, seconds: lv.seconds, preview: lv.preview || 0,
+      phase: lv.preview ? "preview" : "play",   // preview → gather → deal → play
+      faceUp: false,     // all cards face up (preview)
+      previewLeft: 0,
+      slotOf: null,      // where each card sits during the preview
+      deck: shuffle(picked.concat(picked)),   // cover id per position
+      open: [],          // face-up positions that are not matched yet (0–2)
+      wrong: [],         // the two positions of a mismatch, while they're still open
+      matched: [],       // positions of found pairs
+      moves: 0,
+      startAt: null, deadline: null, endMs: null,
+      warned: false,
+      result: null,      // null | "win" | "lose"
+      newBest: false,
+      cols: 6
+    };
+    stopTimers();
+    state.confirmExit = false;
+    go("game");
+  }
+  function stopTimers() { clearTimeout(mismatchTimer); clearInterval(clockTimer); clearTimeout(winTimer); clearIntro(); mismatchTimer = clockTimer = winTimer = null; }
+  const pairsFound = () => state.g.matched.length / 2;
+
+  function startClock() {
+    const g = state.g;
+    g.startAt = performance.now();
+    g.deadline = g.startAt + g.seconds * 1000;
+    clockTimer = setInterval(tick, 200);
+    tick();
+  }
+  function remainingMs() {
+    const g = state.g;
+    if (!g.startAt) return g.seconds * 1000;
+    if (g.result) return Math.max(0, g.deadline - (g.startAt + g.endMs));
+    return Math.max(0, g.deadline - performance.now());
+  }
+  function tick() {
+    const g = state.g;
+    if (!g || g.result) return;
+    const ms = remainingMs();
+    if (ms <= 0) { lose(); return; }
+    if (!g.warned && ms <= CONFIG.warnSeconds * 1000) { g.warned = true; announce(t("annWarn", CONFIG.warnSeconds)); }
+    paintClock();
+  }
+  function paintClock() {
+    const el = document.getElementById("timer");
+    if (!el || !state.g) return;
+    const g = state.g, ms = remainingMs();
+    el.textContent = fmt(ms / 1000);
+    el.classList.toggle("idle", !g.startAt);
+    el.classList.toggle("warn", !!g.startAt && g.result !== "win" && ms <= CONFIG.warnSeconds * 1000);
+  }
+
+  function flip(i) {
+    const g = state.g;
+    if (!g || g.result || g.phase !== "play" || state.screen !== "game") return;
+    if (g.matched.includes(i) || g.open.includes(i)) return;
+    if (g.open.length === 2) { clearTimeout(mismatchTimer); closeOpen(); }  // a third click turns a mismatch back at once
+    if (!g.startAt) { startClock(); app.querySelector(".game-hint")?.remove(); }
+    g.open.push(i);
+    paintCard(i);
+    if (g.open.length < 2) { announce(t("annOpen", g.deck[i])); return; }
+    g.moves++;
+    const [a, b] = g.open;
+    if (g.deck[a] === g.deck[b]) {
+      g.matched.push(a, b);
+      g.open = [];
+      paintCard(a); paintCard(b);
+      paintProgress();
+      if (g.matched.length === g.deck.length) win();
+      else announce(t("annMatch", pairsFound(), g.pairs));
+    } else {
+      g.wrong = [a, b];
+      paintCard(a); paintCard(b);
+      announce(t("annOpen", g.deck[i]) + " " + t("annMiss"));
+      mismatchTimer = setTimeout(closeOpen, CONFIG.mismatchMs);
+    }
+  }
+  function closeOpen() {
+    const g = state.g, prev = g.open.slice();
+    g.open = []; g.wrong = [];
+    prev.forEach(paintCard);
+  }
+
+  function win() {
+    const g = state.g;
+    g.endMs = performance.now() - g.startAt;
+    g.result = "win";
+    stopTimers();
+    paintClock();
+    document.getElementById("table")?.classList.add("locked");
+    const prev = state.best[g.level];
+    if (!prev || g.endMs < prev.ms) { state.best[g.level] = { ms: g.endMs, moves: g.moves }; store.set("tzm-best", state.best); g.newBest = true; }
+    // a short beat on the finished table, then the books
+    winTimer = setTimeout(() => go("end"), reduceMotion.matches ? 300 : 900);
+  }
+  function lose() {
+    const g = state.g;
+    g.endMs = g.seconds * 1000;
+    g.result = "lose";
+    stopTimers();
+    g.open = []; g.wrong = [];
+    render();   // the remaining cards turn face up, the result bar appears
+    announce(t("lostTitle") + " " + t("lostText", pairsFound(), g.pairs));
+    app.querySelector('[data-act="again"]')?.focus({ preventScroll: true });
+  }
+
+  /* ---------- painting single cards (no full re-render, so the turn animates) ---------- */
+  function cardState(i) {
+    const g = state.g;
+    const matched = g.matched.includes(i);
+    const missed = g.result === "lose" && !matched;
+    return { open: g.faceUp || matched || missed || g.open.includes(i), matched, missed, wrong: g.wrong.includes(i) };
+  }
+  function cardLabel(i) {
+    const s = cardState(i), c = state.g.deck[i];
+    return s.matched ? t("cardMatched", i + 1, c) : s.open ? t("cardOpen", i + 1, c) : t("cardClosed", i + 1);
+  }
+  function paintCard(i) {
+    const el = app.querySelector(`.mcard[data-i="${i}"]`);
+    if (!el) return;
+    const s = cardState(i);
+    for (const k of ["open", "matched", "missed", "wrong"]) el.classList.toggle(k, s[k]);
+    el.setAttribute("aria-label", cardLabel(i));
+  }
+  function paintProgress() {
+    const el = document.getElementById("pairs");
+    if (el) el.textContent = t("pairsFound", pairsFound(), state.g.pairs);
+  }
+
+  /* ---------- table size: the whole table fits the screen when it can ---------- */
+  function fitTable() {
+    const table = document.getElementById("table");
+    if (!table || !state.g) return;
+    const n = state.g.deck.length;
+    const W = table.parentElement.clientWidth;
+    const gap = W < 576 ? 6 : 10;
+    const top = table.getBoundingClientRect().top + window.scrollY;
+    const H = Math.max(260, window.innerHeight - top - 24);
+    // only layouts with full rows: column counts that divide the number of cards
+    let options = [];
+    for (let cols = 2; cols <= n; cols++) if (n % cols === 0) options.push(cols);
+    if (!options.length) options = Array.from({ length: n - 1 }, (_, k) => k + 2);   // a prime count: anything goes
+    const widthAt = cols => (W - (cols - 1) * gap) / cols;
+    let best = null;
+    for (const cols of options) {
+      const rows = Math.ceil(n / cols);
+      const wH = ((H - (rows - 1) * gap) / rows) / 1.5;
+      const w = Math.min(widthAt(cols), wH, 150);
+      if (!best || w > best.w) best = { cols, w };
+    }
+    const MIN = 54;   // below this a cover can't be told apart: keep cards readable and let the table scroll
+    if (best.w < MIN) {
+      // the most columns that still keep cards readable; the table scrolls under the sticky header
+      const fit = options.filter(c => widthAt(c) >= MIN);
+      const cols = fit.length ? Math.max(...fit) : Math.min(...options);
+      best = { cols, w: Math.min(150, widthAt(cols)) };
+    }
+    const changed = state.g.cols !== best.cols;
+    state.g.cols = best.cols;
+    table.style.setProperty("--gap", gap + "px");
+    table.style.gridTemplateColumns = `repeat(${best.cols}, ${Math.floor(best.w)}px)`;
+    return changed;
+  }
+  let fitRaf = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(fitRaf);
+    fitRaf = requestAnimationFrame(() => {
+      // the opening sequence measures card positions, so a new column count restarts it
+      if (fitTable() && state.g && state.g.phase !== "play" && state.screen === "game") runIntro();
+    });
+  });
+
+  /* ---------- opening sequence: preview face up → gather in the centre and turn over → deal ----------
+     Cards move as whole <li>s via transforms measured from the grid, so the grid itself
+     (the final, shuffled layout) never changes. During the preview the two copies of each cover
+     sit side by side, in a layout unrelated to the final one, so it gives no positions away. */
+  let introTimers = [];
+  const later = (fn, ms) => introTimers.push(setTimeout(fn, ms));
+  function clearIntro() { introTimers.forEach(clearTimeout); introTimers = []; }
+  const EASE = "cubic-bezier(.17,.67,.09,.97)";   // §8 "panel reveal" curve
+  function introGeometry() {
+    const table = document.getElementById("table");
+    if (!table) return null;
+    const lis = [...table.children];
+    return { table, lis, pos: lis.map(li => [li.offsetLeft, li.offsetTop]), w: lis[0].offsetWidth, h: lis[0].offsetHeight };
+  }
+  function runIntro() {
+    const g = state.g;
+    if (!g || g.phase === "play") return;
+    clearIntro();
+    const geo = introGeometry();
+    if (!geo) return;
+    const { table, lis, pos } = geo;
+    if (!g.slotOf) {
+      const order = [];
+      shuffle([...new Set(g.deck)]).forEach(c => g.deck.forEach((d, i) => { if (d === c) order.push(i); }));
+      g.slotOf = [];
+      order.forEach((i, k) => { g.slotOf[i] = k; });
+    }
+    g.phase = "preview"; g.faceUp = true; g.previewLeft = g.preview;
+    table.classList.add("intro", "no-anim", "locked");
+    lis.forEach((li, i) => {
+      const [x, y] = pos[g.slotOf[i]];
+      li.style.transition = "none";
+      li.style.zIndex = "";
+      li.style.transform = `translate(${x - pos[i][0]}px, ${y - pos[i][1]}px)`;
+      paintCard(i);
+    });
+    table.offsetWidth;   // commit the face-up layout before the card turn comes back
+    table.classList.remove("no-anim");
+    paintHint();
+    announce(t("annPreview", g.preview));
+    const count = () => {
+      if (g.phase !== "preview") return;
+      if (g.previewLeft <= 0) { gather(); return; }
+      paintHint();
+      g.previewLeft--;
+      later(count, 1000);
+    };
+    count();
+  }
+  function gather() {
+    const g = state.g, geo = introGeometry();
+    if (!geo) return;
+    clearIntro();
+    const { table, lis, pos, w, h } = geo;
+    g.phase = "gather";
+    paintHint();
+    if (reduceMotion.matches) { finishIntro(); return; }
+    const cx = (table.clientWidth - w) / 2, cy = (table.clientHeight - h) / 2;
+    const n = lis.length, step = Math.min(12, 300 / n);
+    // collect in reading order of the preview, each card landing on top of the last
+    lis.map((li, i) => i).sort((a, b) => g.slotOf[a] - g.slotOf[b]).forEach((i, k) => {
+      const li = lis[i];
+      li.style.transition = `transform .4s ${EASE} ${Math.round(k * step)}ms`;
+      li.style.zIndex = String(k + 1);
+      li.style.transform = `translate(${cx - pos[i][0]}px, ${cy - pos[i][1]}px) rotate(${(Math.random() * 8 - 4).toFixed(1)}deg)`;
+    });
+    // the stack is together: it turns over, backs up
+    later(() => { g.faceUp = false; lis.forEach((_, i) => paintCard(i)); }, 400 + n * step);
+    later(deal, 400 + n * step + 450);
+  }
+  function deal() {
+    const g = state.g, geo = introGeometry();
+    if (!geo) return;
+    const { lis } = geo;
+    g.phase = "deal";
+    const n = lis.length, step = Math.min(40, 1500 / n);
+    // random order; the next card to fly is always the top of the stack
+    shuffle(lis.map((_, i) => i)).forEach((i, j) => {
+      const li = lis[i];
+      li.style.transition = `transform .4s ${EASE} ${Math.round(j * step)}ms`;
+      li.style.zIndex = String(2 * n - j);
+      li.style.transform = "translate(0px, 0px)";
+    });
+    later(finishIntro, 400 + n * step + 50);
+  }
+  function finishIntro() {
+    const g = state.g, geo = introGeometry();
+    clearIntro();
+    g.phase = "play"; g.faceUp = false;
+    if (!geo) return;
+    geo.table.classList.add("no-anim");
+    geo.lis.forEach((li, i) => { li.style.transition = li.style.transform = li.style.zIndex = ""; paintCard(i); });
+    geo.table.offsetWidth;
+    geo.table.classList.remove("no-anim", "intro", "locked");
+    paintHint();
+    announce(t("annDealt"));
+  }
+  function paintHint() {
+    const el = document.getElementById("hint");
+    if (!el) return;
+    // during the countdown only the number changes, so a focused "Start now" keeps its focus
+    const cnt = el.querySelector(".count");
+    if (state.g.phase === "preview" && cnt) { cnt.textContent = state.g.previewLeft; return; }
+    el.innerHTML = hintHtml();
+  }
+  function hintHtml() {
+    const g = state.g;
+    if (g.phase === "preview") return `<span>${esc(t("hintPreview"))} <span class="count">${g.previewLeft}</span></span><button type="button" class="hint-skip" data-act="skip-preview">${esc(t("skipPreview"))}</button>`;
+    if (g.phase !== "play") return `<span>${esc(t("hintShuffle"))}</span>`;
+    return `<span>${esc(t("gameHint"))}</span>`;
+  }
+
+  /* ---------- navigation and rendering ---------- */
+  function go(screen) {
+    state.screen = screen;
+    state.helpOpen = false;
+    state.bookOpen = null;
+    render();
+    window.scrollTo({ top: 0, behavior: "auto" });
+    const h = app.querySelector("h1");
+    if (h && screen !== "landing") { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+  }
+  function render() {
+    document.documentElement.lang = state.lang;
+    document.title = t("docTitle");
+    document.getElementById("topbar").innerHTML = langHtml();
+    stopDemo();
+    const views = { landing: viewLanding, rules: viewRules, levels: viewLevels, game: viewGame, end: viewEnd };
+    app.innerHTML = views[state.screen]();
+    afterRender();
+  }
+  function afterRender() {
+    if (state.screen === "landing") state.heroPlayed = true;
+    document.documentElement.classList.toggle("help-open", state.screen === "game" && state.helpOpen);
+    document.documentElement.classList.toggle("book-open", state.screen === "end" && !!state.bookOpen);
+    state.helpAnim = false;
+    if (state.screen === "rules") startDemo();
+    if (state.screen === "game") { fitTable(); paintClock(); if (state.g.phase !== "play") runIntro(); }
+  }
+
+  function langHtml() {
+    return `<div class="lang" role="group" aria-label="${esc(t("langGroup"))}">${["en", "ru"].map(l =>
+      `<button type="button" data-lang="${l}" lang="${l}" aria-pressed="${l === state.lang}">${l.toUpperCase()}</button>`).join("")}</div>`;
+  }
+  function homeLink(text) {
+    return `<button type="button" class="home-link" data-act="home" aria-label="${esc(t("gameTitle") + " — " + t("backStart"))}">${esc(text)}</button>`;
+  }
+  const homeCrumb = () => `<p class="home-crumb">${homeLink("← " + t("gameTitle"))}</p>`;
+  const nl2br = s => esc(s).replace(/\n/g, "<br>");
+
+  function viewLanding() {
+    const w = t("heroWords");
+    // backs and covers in a loose hand
+    const hand = [["back", -4], [25, 2], ["back", -1.5], [20, 3], [7, -2.5], ["back", 1.5]];
+    const minis = hand.map(([c, r]) => c === "back"
+      ? `<span class="mini" style="--r:${r}deg"><img src="${esc(CONFIG.cardBack)}" alt=""></span>`
+      : `<span class="mini cover" style="--r:${r}deg"><img src="${esc(coverSrc(c))}" alt=""></span>`).join("");
+    return `<section class="landing ${state.heroPlayed ? "no-anim" : ""}">
+      <h1 class="hero-title">${w.map((x, i) => `<span class="redact" style="--i:${i}">${esc(x)}</span>`).join(" ")}</h1>
+      <p class="hero-kicker">${esc(t("heroSub"))}</p>
+      <p class="intro">${nl2br(t("intro"))}</p>
+      <div class="actions">
+        <button class="btn primary" data-act="levels">${esc(t("play"))}</button>
+        <button class="btn" data-act="rules">${esc(t("howToPlay"))}</button>
+      </div>
+      <div class="hero-cards" aria-hidden="true">${minis}</div>
+    </section>`;
+  }
+
+  function rulesTextHtml(h) {
+    return `<p class="rules-intro">${esc(t("rulesIntro"))}</p>
+      <${h} class="rules-steps">${esc(t("rulesSteps"))}</${h}>
+      <ol class="rule-list">${t("rules").map(r => `<li>${esc(r)}</li>`).join("")}</ol>
+      <p class="kbd-note">${esc(t("kbdNote"))}</p>`;
+  }
+  function viewRules() {
+    return `<section class="rules">
+      ${homeCrumb()}
+      <h1>${esc(t("rulesTitle"))}</h1>
+      <div class="rules-body">
+        <div class="rules-text">
+          ${rulesTextHtml("h2")}
+          <div class="actions"><button class="btn primary" data-act="levels">${esc(t("chooseLevel"))}</button></div>
+        </div>
+        ${demoHtml()}
+      </div>
+    </section>`;
+  }
+
+  function viewLevels() {
+    const roman = ["I", "II", "III", "IV", "V"];
+    return `<section class="levels">
+      ${homeCrumb()}
+      <h1>${esc(t("levelsTitle"))}</h1>
+      <ul class="drawers">${CONFIG.levels.map((l, i) => {
+        const b = state.best[l.id], open = levelOpen(l.id);
+        return `<li><button class="drawer ${open ? "" : "locked"}" ${open ? `data-act="start"` : `aria-disabled="true"`} data-level="${esc(l.id)}">
+          <span class="drawer-no" aria-hidden="true">${roman[i] || i + 1}</span>
+          <span><span class="drawer-title">${esc(t("levelNames")[l.id])}</span>
+            <span class="meta"><span class="item">${esc(t("pairsN", l.pairs))}</span><span class="item">${esc(t("timeLimit", l.seconds))}</span></span>
+            ${open ? "" : `<span class="meta lock-note">${esc(t("lockedNote"))}</span>`}</span>
+          ${b && open ? `<span class="stamp">${esc(t("best", fmt(b.ms / 1000)))}</span>` : ""}
+        </button></li>`;
+      }).join("")}</ul>
+      ${isPhone() ? `<p class="phone-note">${esc(t("phoneNote"))}</p>` : ""}
+    </section>`;
+  }
+
+  const HELP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M9.5 9.4a2.6 2.6 0 0 1 5.05.85c0 1.75-2.55 2.3-2.55 3.95"/><path d="M12 17.1v.01" stroke-width="2.2"/></svg>';
+  function cardHtml(i) {
+    const s = cardState(i), c = state.g.deck[i];
+    const cls = ["mcard", s.open && "open", s.matched && "matched", s.missed && "missed", s.wrong && "wrong"].filter(Boolean).join(" ");
+    return `<li><button type="button" class="${cls}" data-i="${i}" aria-label="${esc(cardLabel(i))}">
+      <span class="mc-inner">
+        <span class="mc-face mc-back"><img src="${esc(CONFIG.cardBack)}" alt="" draggable="false"></span>
+        <span class="mc-face mc-front"><img src="${esc(coverSrc(c))}" alt="" draggable="false"></span>
+      </span></button></li>`;
+  }
+  function viewGame() {
+    const g = state.g;
+    let bar = "";
+    if (g.result === "lose") {
+      bar = `<div class="inline-bar lost" role="status">
+        <p><strong>${esc(t("lostTitle"))}</strong> ${esc(t("lostText", pairsFound(), g.pairs))}</p>
+        <div class="btns"><button class="btn primary" data-act="again">${esc(t("tryAgain"))}</button>${otherLevelHtml()}</div>
+      </div>`;
+    } else if (state.confirmExit) {
+      bar = `<div class="inline-bar" role="alertdialog" aria-labelledby="exit-q">
+        <p id="exit-q">${esc(t("exitQuestion"))}</p>
+        <div class="btns"><button class="btn primary" data-act="exit-stay">${esc(t("exitNo"))}</button><button class="btn" data-act="exit-leave">${esc(t("exitYes"))}</button></div>
+      </div>`;
+    }
+    return `<section class="game">
+      <div class="game-head" ${state.helpOpen ? "inert" : ""}>
+        <h1 class="round-name">${homeLink(t("gameTitle"))}</h1>
+        <div class="head-meta">
+          <p class="meta"><span class="item">${esc(t("levelNames")[g.level])}</span><span class="item" id="pairs">${esc(t("pairsFound", pairsFound(), g.pairs))}</span></p>
+          <span class="timer idle" id="timer" role="timer" aria-label="${esc(t("timeLeft"))}">${fmt(g.seconds)}</span>
+          <button type="button" class="help-btn" data-act="help" aria-haspopup="dialog" aria-label="${esc(t("rulesTitle"))}" title="${esc(t("rulesTitle"))}">${HELP_SVG}</button>
+        </div>
+      </div>
+      <div ${state.helpOpen ? "inert" : ""}>
+        ${bar}
+        ${!g.startAt && !bar ? `<p class="game-hint" id="hint">${hintHtml()}</p>` : ""}
+        <ul class="table ${g.result ? "locked" : ""}" id="table" aria-label="${esc(t("tableLabel"))}">${g.deck.map((_, i) => cardHtml(i)).join("")}</ul>
+      </div>
+      ${state.helpOpen ? helpPanelHtml() : ""}
+    </section>`;
+  }
+  function helpPanelHtml() {
+    const anim = state.helpAnim ? " in" : "";
+    return `<div class="help-scrim${anim}" data-act="help-close"></div>
+      <div class="help-panel${anim}" role="dialog" aria-modal="true" aria-labelledby="help-h" tabindex="-1">
+        <div class="help-top"><h2 id="help-h">${esc(t("rulesTitle"))}</h2>
+          <button type="button" class="help-close" data-act="help-close" aria-label="${esc(t("close"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <p class="help-clock">${esc(t("helpClock"))}</p>
+        ${rulesTextHtml("h3")}
+      </div>`;
+  }
+  function openHelp() {
+    state.helpOpen = true; state.helpAnim = !reduceMotion.matches;
+    render();
+    app.querySelector(".help-panel")?.focus();
+  }
+  function closeHelp() {
+    state.helpOpen = false;
+    render();
+    app.querySelector(".help-btn")?.focus();
+  }
+
+  // the book's text in the current language, plus the shared archive fields
+  function bookInfo(id) {
+    const b = CV[id].info;
+    if (!b) return null;
+    const L = o => (o ? (o[state.lang] || o.en || o.ru || "") : "");
+    const tx = b[state.lang] || b.en || b.ru;
+    return { ...tx, year: b.year, place: L(b.place), publisher: L(b.publisher), url: b.url ? (/^https?:/.test(b.url) ? b.url : ARCHIVE_BASE + b.url) : "" };
+  }
+  function bookHtml(id) {
+    const info = bookInfo(id);
+    if (!info) return `<li class="book"><span class="pic"><img src="${esc(coverSrc(id))}" alt="${esc(t("coverAlt", id))}" loading="lazy"></span></li>`;
+    return `<li class="book"><button type="button" class="book-btn" data-act="book" data-id="${id}" aria-haspopup="dialog">
+      <span class="pic"><img src="${esc(coverSrc(id))}" alt="" loading="lazy"></span>
+      <span class="book-title">${esc(info.title)}</span>
+      ${info.author ? `<span class="book-author">${esc(info.author)}</span>` : ""}
+    </button></li>`;
+  }
+  function bookDialogHtml() {
+    const id = state.bookOpen, info = id && bookInfo(id);
+    if (!info) return "";
+    const meta = [info.year, info.place, info.publisher].filter(Boolean);
+    return `<div class="book-scrim" data-act="book-close"></div>
+      <div class="book-dialog" role="dialog" aria-modal="true" aria-labelledby="bd-h" tabindex="-1">
+        <span class="pic"><img src="${esc(coverSrc(id))}" alt=""></span>
+        <div class="bd-body">
+          <div class="bd-head">
+            <h2 id="bd-h">${esc(info.title)}</h2>
+            ${info.author ? `<p class="bd-author">${esc(info.author)}</p>` : ""}
+            <p class="meta">${meta.map(x => `<span class="item">${esc(x)}</span>`).join("")}</p>
+          </div>
+          <div class="bd-rest">
+            ${info.text ? `<p class="bd-text">${esc(info.text)}</p>` : ""}
+            ${info.url ? `<a class="btn primary" href="${esc(info.url)}" target="_blank" rel="noopener">${esc(t("openInArchive"))} ↗</a>` : ""}
+          </div>
+        </div>
+        <button type="button" class="help-close" data-act="book-close" aria-label="${esc(t("close"))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>`;
+  }
+  function openBook(id) { state.bookOpen = id; render(); app.querySelector(".book-dialog")?.focus(); }
+  function closeBook() {
+    const id = state.bookOpen;
+    state.bookOpen = null; render();
+    app.querySelector(`.book-btn[data-id="${id}"]`)?.focus({ preventScroll: true });
+  }
+  function viewEnd() {
+    const g = state.g;
+    const ids = [...new Set(g.deck)];
+    const anyInfo = ids.some(id => CV[id].info);
+    return `<section class="end">
+      <header class="end-head">
+        ${homeCrumb()}
+        <h1>${esc(t("winTitle"))}</h1>
+        <p class="score"><span class="score-num">${fmt(g.endMs / 1000)}</span>
+          <span class="meta"><span class="item">${esc(t("winSub", g.seconds, g.moves))}</span></span>
+          ${g.newBest ? `<span class="stamp">${esc(t("newBest"))}</span>` : ""}</p>
+        <div class="actions">
+          <button class="btn primary" data-act="again">${esc(t("playAgain"))}</button>
+          ${otherLevelHtml()}
+        </div>
+        ${isPhone() ? `<p class="phone-note">${esc(t("phoneEndNote"))}</p>` : ""}
+      </header>
+      <section class="books" aria-labelledby="books-h">
+        <h2 id="books-h">${esc(t("booksTitle"))}</h2>
+        <p class="fine">${esc(t(anyInfo ? "booksHint" : "booksNote"))}</p>
+        <ul class="book-list">${ids.map(bookHtml).join("")}</ul>
+        ${CONFIG.archiveUrl ? `<div class="books-foot"><p>${esc(t("archiveNote"))}</p><a class="btn" href="${esc(CONFIG.archiveUrl)}" target="_blank" rel="noopener">${esc(t("toArchive"))} ↗</a></div>` : ""}
+      </section>
+      ${bookDialogHtml()}
+    </section>`;
+  }
+
+  /* ---------- how-to demo (rules page) ----------
+     Four cards: A B B A. Open 0 and 1 (different) → they turn back;
+     open 2 and 1 (same) → a pair; open 3 and 0 → the second pair. */
+  const DEMO_COVERS = [25, 20, 20, 25];
+  const HAND_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13.5V4.8a1.5 1.5 0 0 1 3 0v6.7m0-1.7a1.5 1.5 0 0 1 3 0v1.7m0-1a1.5 1.5 0 0 1 3 0v1.5m0-.6a1.5 1.5 0 0 1 3 0v4.1c0 3.5-2.7 6.5-6.2 6.5h-1.6c-2 0-3.8-1-4.9-2.7l-2.6-4.1a1.6 1.6 0 0 1 2.5-2l1.8 1.9"/></svg>';
+  // Each step: the table after it — open (unmatched face-up), matched, wrong — plus the hand and caption.
+  const DEMO_STEPS = [
+    { ms: 900,  open: [],     m: [],          hand: null, cap: 0 },
+    { ms: 700,  open: [],     m: [],          hand: 0,    cap: 0 },
+    { ms: 700,  open: [0],    m: [],          hand: 0,    press: true, cap: 0 },
+    { ms: 700,  open: [0],    m: [],          hand: 1,    cap: 0 },
+    { ms: 1400, open: [0, 1], m: [], wrong: [0, 1], hand: 1, press: true, cap: 1 },
+    { ms: 1200, open: [],     m: [],          hand: null, cap: 1 },
+    { ms: 700,  open: [],     m: [],          hand: 2,    cap: 2 },
+    { ms: 700,  open: [2],    m: [],          hand: 2,    press: true, cap: 2 },
+    { ms: 700,  open: [2],    m: [],          hand: 1,    cap: 2 },
+    { ms: 1500, open: [],     m: [1, 2],      hand: 1,    press: true, cap: 2 },
+    { ms: 700,  open: [],     m: [1, 2],      hand: 3,    cap: 3 },
+    { ms: 700,  open: [3],    m: [1, 2],      hand: 3,    press: true, cap: 3 },
+    { ms: 700,  open: [3],    m: [1, 2],      hand: 0,    cap: 3 },
+    { ms: 2400, open: [],     m: [0, 1, 2, 3], hand: 0,   press: true, cap: 3 },
+    { ms: 450,  open: [],     m: [0, 1, 2, 3], hand: null, cap: 3, fade: true }
+  ];
+  function demoHtml() {
+    const steps = t("demoSteps");
+    return `<aside class="rules-demo" aria-label="${esc(t("demoLabel"))}">
+      <div class="demo">
+        <div class="demo-stage" aria-hidden="true">
+          <div class="demo-table">${DEMO_COVERS.map((c, i) => `<span class="mcard" data-d="${i}"><span class="mc-inner">
+            <span class="mc-face mc-back"><img src="${esc(CONFIG.cardBack)}" alt=""></span>
+            <span class="mc-face mc-front"><img src="${esc(coverSrc(c))}" alt=""></span></span></span>`).join("")}</div>
+          <span class="d-hand">${HAND_SVG}</span>
+        </div>
+        <div class="demo-foot">
+          <p class="demo-caption" id="demo-caption">${reduceMotion.matches ? `<ol>${steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : esc(steps[0])}</p>
+          <button type="button" class="demo-toggle" data-act="demo-toggle" aria-pressed="${state.demoPaused}">${esc(t(state.demoPaused ? "demoPlay" : "demoPause"))}</button>
+        </div>
+      </div>
+    </aside>`;
+  }
+  let demoTimer = null, demoStep = 0;
+  function stopDemo() { clearTimeout(demoTimer); demoTimer = null; }
+  function demoApply(st) {
+    const stage = app.querySelector(".demo-stage");
+    if (!stage) return false;
+    stage.classList.toggle("fade", !!st.fade);
+    stage.querySelectorAll(".mcard").forEach((el, i) => {
+      el.classList.toggle("open", st.open.includes(i) || st.m.includes(i));
+      el.classList.toggle("matched", st.m.includes(i));
+      el.classList.toggle("wrong", !!(st.wrong && st.wrong.includes(i)));
+    });
+    const hand = stage.querySelector(".d-hand");
+    if (st.hand != null) {
+      const card = stage.querySelector(`[data-d="${st.hand}"]`);
+      const sr = stage.getBoundingClientRect(), cr = card.getBoundingClientRect();
+      hand.style.left = ((cr.left + cr.width / 2 - sr.left) / sr.width * 100) + "%";
+      hand.style.top = ((cr.top + cr.height * 0.55 - sr.top) / sr.height * 100) + "%";
+    }
+    hand.classList.toggle("show", st.hand != null);
+    hand.classList.toggle("press", !!st.press);
+    const cap = document.getElementById("demo-caption");
+    if (cap) cap.textContent = t("demoSteps")[st.cap];
+    return true;
+  }
+  function demoApplyInstant(st) {
+    const stage = app.querySelector(".demo-stage");
+    if (!stage) return false;
+    const els = [stage, ...stage.querySelectorAll("*")];
+    els.forEach(el => el.style.transition = "none");
+    demoApply({ ...st, fade: true });
+    stage.offsetWidth;   // commit the layout before transitions come back
+    els.forEach(el => el.style.transition = "");
+    stage.classList.toggle("fade", !!st.fade);
+    return true;
+  }
+  function runDemo() {
+    stopDemo();
+    if (state.demoPaused) return;
+    const st = DEMO_STEPS[demoStep];
+    if (!(demoStep === 0 ? demoApplyInstant(st) : demoApply(st))) return;
+    demoTimer = setTimeout(() => { demoStep = (demoStep + 1) % DEMO_STEPS.length; runDemo(); }, st.ms);
+  }
+  function startDemo() {
+    if (!app.querySelector(".demo-stage")) return;
+    if (reduceMotion.matches) {
+      demoApply({ open: [], m: [1, 2], wrong: [], hand: null, cap: 0 });
+      document.getElementById("demo-caption").innerHTML = `<ol>${t("demoSteps").map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
+      return;
+    }
+    if (state.demoPaused) { demoApplyInstant(DEMO_STEPS[demoStep]); return; }
+    demoStep = 0;
+    runDemo();
+  }
+
+  /* ---------- events ---------- */
+  function goHome() {
+    const g = state.g;
+    const inGame = state.screen === "game" && g && g.startAt && !g.result;
+    if (inGame && !state.confirmExit) {
+      state.confirmExit = true;
+      render();
+      app.querySelector('[data-act="exit-stay"]')?.focus();
+      return;
+    }
+    leaveGame();
+    go("landing");
+  }
+  function leaveGame() { stopTimers(); state.confirmExit = false; }
+
+  document.getElementById("topbar").addEventListener("click", e => {
+    const lb = e.target.closest("button[data-lang]");
+    if (!lb || lb.dataset.lang === state.lang) return;
+    state.lang = lb.dataset.lang;
+    store.set("tz-lang", state.lang);
+    render();   // a game in progress keeps its state and its clock
+    document.querySelector(`#topbar button[data-lang="${state.lang}"]`).focus();
+  });
+
+  app.addEventListener("click", e => {
+    const card = e.target.closest("button.mcard");
+    if (card) { flip(Number(card.dataset.i)); return; }
+    const a = e.target.closest("[data-act]");
+    if (!a) return;
+    const act = a.dataset.act;
+    if (act === "rules") go("rules");
+    else if (act === "levels") { leaveGame(); go("levels"); }
+    else if (act === "home") goHome();
+    else if (act === "start") newGame(a.dataset.level);
+    else if (act === "again") newGame(state.g.level);
+    else if (act === "skip-preview") { if (state.g && state.g.phase === "preview") gather(); }
+    else if (act === "help") openHelp();
+    else if (act === "help-close") closeHelp();
+    else if (act === "book") openBook(Number(a.dataset.id));
+    else if (act === "book-close") closeBook();
+    else if (act === "exit-leave") { leaveGame(); go("landing"); }
+    else if (act === "exit-stay") { state.confirmExit = false; render(); app.querySelector(".round-name .home-link")?.focus(); }
+    else if (act === "demo-toggle") {
+      state.demoPaused = !state.demoPaused;
+      a.setAttribute("aria-pressed", String(state.demoPaused));
+      a.textContent = t(state.demoPaused ? "demoPlay" : "demoPause");
+      if (state.demoPaused) stopDemo(); else runDemo();
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Tab") document.documentElement.classList.add("kbd-user");
+    if (e.key === "Escape" && state.helpOpen) { e.preventDefault(); closeHelp(); }
+    if (e.key === "Escape" && state.bookOpen) { e.preventDefault(); closeBook(); }
+  });
+  // Arrow keys move between cards on the table, row by row
+  app.addEventListener("keydown", e => {
+    const card = e.target.closest && e.target.closest("button.mcard");
+    if (!card || !state.g) return;
+    const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: state.g.cols, ArrowUp: -state.g.cols }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = app.querySelector(`button.mcard[data-i="${Number(card.dataset.i) + step}"]`);
+    if (next) { next.focus(); next.scrollIntoView({ block: "nearest" }); }
+  });
+
+  // preload the covers and the back, so the preview never shows empty frames
+  [CONFIG.cardBack, ...COVERS.map(c => CONFIG.coverDir + c.file)].forEach(src => { const im = new Image(); im.src = src; });
+
+  render();
+})();
+</script>
+</body>
+</html>
