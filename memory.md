@@ -2,7 +2,7 @@
 
 Where the game stands and what is left to do. Update this file at the end of each work session.
 
-_Last updated: 8 December 2026_
+_Last updated: 8 December 2026 (descriptions removed from pop-ups; site live on GitHub Pages)_
 
 ## What it is
 
@@ -18,6 +18,8 @@ A memory (pairs) game for Tamizdat Review: find the matching tamizdat book cover
 | `tamizdat_memory_books.csv` | All book metadata: the game's texts (`game_…`) + the archive's full records (`site_…`) |
 | `tamizdat-design-system.md` | The site's design system |
 | `excelsior-lt-std-3.ttf` | Licensed font, **not in git** — local fallback only; ask Tamizdat for it |
+
+Live on GitHub Pages: https://tonleon.github.io/tamizdat-memory/ (Excelsior can't load there — the site serves it only to its own pages — so serif headings fall back to the default serif).
 
 To run locally: `python3 -m http.server 8765` in this folder, then open http://localhost:8765. (Font "CORS" errors in the console are expected locally; the site serves its fonts only to its own pages.)
 
@@ -37,15 +39,16 @@ To run locally: `python3 -m http.server 8765` in this folder, then open http://l
 - **Opening sequence:** covers shown face up (pairs side by side) → gathered into a stack in the centre and turned over → dealt in random order. "Start now" skips the preview. The clock starts on the first card turned, not when the deal ends.
 - **Countdown:** win = all pairs found in time. Last 10 seconds the clock turns red. Mismatched cards turn back after 0.7 s (a third tap turns them back at once).
 - **Phones** (device screen's shorter side < 600 px): only the easy level; medium and hard are shown locked, "on a computer or tablet", as a teaser. The levels screen is kept on phones on purpose.
-- **Win screen:** time, moves, best time; "Books from your game" — tap a cover for a pop-up (title, author, year, place, publisher, short description, link to the book in the archive); a link to the whole archive below.
+- **Win screen:** time, moves, best time; "Books from your game" — tap a cover for a pop-up (title, author, year, place, publisher, link to the book in the archive); a link to the whole archive below.
+- **No descriptions in the pop-ups** (decided 8 Dec): only the archive details and the archive link. The draft RU/EN descriptions were removed from `index.html`; they survive only in the CSV (`game_description_ru/en`) in case they are wanted later.
 - **Best times** are stored per level in the browser (localStorage), not shared between players.
-- **Book texts:** archive fields copied from each record; short descriptions written by us in RU and EN (not copied from the archive).
+- **Book texts:** archive fields copied from each record; titles and names in Russian written by us (the archive site is English-only).
 - Local additions to the design system (report to Tamizdat): accent `#3e69b7`, signal red `#b3322b`, focus ring — same as the timeline game.
 
 ## Left to do
 
 1. **Playtest the time limits** (1:15 / 2:00 / 3:00), especially easy on phones and hard on desktop. Aim for ~70–80% wins on easy and ~30–40% on hard; adjust in the settings block.
-2. **Review the book descriptions** with the team — least certain: Demin (*Перекрестки судеб*), Prussakov (*Ни СССР, ни США*), Lepky (*Крутіж*).
+2. If descriptions ever come back: review the drafts in the CSV first — least certain were Demin, Prussakov, Lepky.
 3. **Report two archive data issues:** *Другие берега* listed as "Ardis, Ann Arbor, 1954" (Ardis was founded in 1971; first edition New York, 1954); Prussakov's publisher "Times Newspapers" looks doubtful.
 4. **Replace the card back** (`card_back.webp`).
 5. **Decide on the prize postcard.** Proposed: a postcard in the timeline game's series style (dark background, big Excelsior title, new stamp "№ 2") with a fan of covers from the player's own game, and the player's time on the postmark; turn over + download, winners only. Still to decide.

@@ -299,8 +299,7 @@ html.book-open{overflow:hidden}
 .book-dialog .pic img{display:block;width:100%;height:100%;object-fit:contain}
 .book-dialog h2{margin:0 2.5rem .25rem 0;font-family:var(--font-serif);font-weight:400;font-size:var(--type-serif-d-xl-fs);line-height:var(--type-serif-d-xl-lh);letter-spacing:var(--type-serif-d-xl-ls)}
 .book-dialog .bd-author{margin:0 0 .75rem;font-weight:600}
-.book-dialog .meta{margin:0 0 1rem;padding-bottom:1rem;border-bottom:1px solid var(--color-border)}
-.book-dialog .bd-text{margin:0 0 1.5rem}
+.book-dialog .meta{margin:0 0 1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--color-border)}
 .book-dialog .help-close{position:absolute;top:.75rem;right:.75rem;margin:0}
 
 /* ---- Tablet / mobile for books (desktop-first) ---- */
@@ -394,8 +393,8 @@ const CONFIG = {
 <!-- =====================================================================
      BOOKS — one entry per cover image, from the Tamizdat Project archive
      (https://tamizdatproject.org/publications/tamizdat/). Author, title, place,
-     publisher and year are copied from each book's archive record; the short
-     descriptions are our own. `url` is the book's page in the archive.
+     publisher and year are copied from each book's archive record; the pop-up
+     shows them with a link to the book's page in the archive (`url`).
      ===================================================================== -->
 <script>
 const ARCHIVE_BASE = "https://tamizdatproject.org";
@@ -403,202 +402,152 @@ const BOOKS = {
   "1653883cf2818a503664ae1a712b8569c2cee506-9457710d-320w.webp": {
     url: "/publications/poems/", year: "1969",
     place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
-    ru: { title: "Стихи", author: "Наталья Горбаневская",
-      text: "Сборник поэтессы и правозащитницы, одной из участниц демонстрации на Красной площади 25 августа 1968 года против ввода войск в Чехословакию." },
-    en: { title: "Stikhi (Poems)", author: "Natalia Gorbanevskaya",
-      text: "A collection by the poet and human-rights activist who took part in the Red Square protest of 25 August 1968 against the invasion of Czechoslovakia." }
+    ru: { title: "Стихи", author: "Наталья Горбаневская" },
+    en: { title: "Stikhi (Poems)", author: "Natalia Gorbanevskaya" }
   },
   "64316d4dd1bc0cbf9424cd10ac1c3f6a4733fe1b-3e081b7a-320w.webp": {
     url: "/publications/fever-and-other-new-poems/", year: "1969",
     place: { ru: "Лондон", en: "London" }, publisher: { ru: "Peter Owen", en: "Peter Owen" },
-    ru: { title: "Fever and Other New Poems", author: "Белла Ахмадулина",
-      text: "Стихи Беллы Ахмадулиной в английском переводе Джеффри Даттона и Игоря Межакова-Корякина, с предисловием Евгения Евтушенко." },
-    en: { title: "Fever and Other New Poems", author: "Bella Akhmadulina",
-      text: "Bella Akhmadulina’s poems in English, translated by Geoffrey Dutton and Igor Mezhakoff-Koriakin, with an introduction by Yevgeny Yevtushenko." }
+    ru: { title: "Fever and Other New Poems", author: "Белла Ахмадулина" },
+    en: { title: "Fever and Other New Poems", author: "Bella Akhmadulina" }
   },
   "78aff1be343a693d0f4e670c57e1708bf2eeb3f1-ffa0b481-320w.webp": {
     url: "/publications/sandro-chegem-eng/", year: "1983",
     place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Vintage", en: "Vintage" },
-    ru: { title: "Sandro of Chegem", author: "Фазиль Искандер",
-      text: "Английский перевод плутовского эпоса об абхазском селе Чегем и его обаятельном хитреце дяде Сандро. На родине роман печатался с цензурными сокращениями, полный текст вышел на Западе." },
-    en: { title: "Sandro of Chegem", author: "Fazil Iskander",
-      text: "A picaresque epic of the Abkhazian village of Chegem and its charming trickster, Uncle Sandro. At home the novel appeared only in a censored version; the full text was published in the West." }
+    ru: { title: "Sandro of Chegem", author: "Фазиль Искандер" },
+    en: { title: "Sandro of Chegem", author: "Fazil Iskander" }
   },
   "84aab304d109fae14cd5eb5723f9d3a48c30d4d7-59878c38-320w.webp": {
     url: "/publications/008b0dc996bc-the-heart-of-a-dog/", year: "1968",
     place: null, publisher: { ru: "Flegon Press", en: "Flegon Press" },
-    ru: { title: "Собачье сердце", author: "Михаил Булгаков",
-      text: "Повесть 1925 года, запрещённая в СССР, в лондонском журнале «Студент» — одна из первых её публикаций. На родине «Собачье сердце» напечатали только в 1987 году." },
-    en: { title: "Sobach’e serdtse (Heart of a Dog)", author: "Mikhail Bulgakov",
-      text: "Bulgakov’s 1925 novella, banned in the USSR, in the London magazine Student — one of its first appearances in print. At home it was not published until 1987." }
+    ru: { title: "Собачье сердце", author: "Михаил Булгаков" },
+    en: { title: "Sobach’e serdtse (Heart of a Dog)", author: "Mikhail Bulgakov" }
   },
   "blondin-obeego-tsveta_image_fbatrie-ef931e0c-300w.webp": {
     url: "/publications/blondin-obeego-tsveta/", year: "1975",
     place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "Ardis", en: "Ardis" },
-    ru: { title: "Блондин обеего цвета", author: "Владимир Марамзин",
-      text: "Повесть ленинградского прозаика, вышедшая в Ardis в год его вынужденной эмиграции — после ареста за составление самиздатского собрания стихов Иосифа Бродского." },
-    en: { title: "Blondin obeego tsveta (A Blond of Both Colours)", author: "Vladimir Maramzin",
-      text: "A novella by the Leningrad writer, published by Ardis the year he was forced to emigrate, after his arrest for compiling a samizdat collection of Joseph Brodsky’s poems." }
+    ru: { title: "Блондин обеего цвета", author: "Владимир Марамзин" },
+    en: { title: "Blondin obeego tsveta (A Blond of Both Colours)", author: "Vladimir Maramzin" }
   },
   "compagni_entra_la_corte_-_siniavsky-fa279532-320w.webp": {
     url: "/publications/compagni-entra-la-corte/", year: "1960",
     place: { ru: "Милан", en: "Milan" }, publisher: { ru: "Il Saggiatore", en: "Il Saggiatore" },
-    ru: { title: "Compagni, entra la corte («Суд идёт»)", author: "Андрей Синявский (Абрам Терц)",
-      text: "Итальянский перевод повести, которую Синявский тайно переправил на Запад под псевдонимом Абрам Терц. Эти публикации привели его на скамью подсудимых — на процесс Синявского и Даниэля 1966 года." },
-    en: { title: "Compagni, entra la corte (The Trial Begins)", author: "Andrei Sinyavsky (Abram Tertz)",
-      text: "The Italian translation of the novella Sinyavsky smuggled to the West under the pen name Abram Tertz. These publications led to the Sinyavsky–Daniel trial of 1966." }
+    ru: { title: "Compagni, entra la corte («Суд идёт»)", author: "Андрей Синявский (Абрам Терц)" },
+    en: { title: "Compagni, entra la corte (The Trial Begins)", author: "Andrei Sinyavsky (Abram Tertz)" }
   },
   "folwark_zwierzecy-16caf248-480w.webp": {
     url: "/publications/folwark-zwierzecy/", year: "1947",
     place: { ru: "Лондон", en: "London" }, publisher: { ru: "Wydawnictwo «Światowego Związku Polaków z Zagranicy»", en: "Wydawnictwo “Światowego Związku Polaków z Zagranicy”" },
-    ru: { title: "Folwark zwierzęcy («Скотный двор»)", author: "Джордж Оруэлл",
-      text: "Польский перевод «Скотного двора» Терезы Еленьской, изданный эмигрантами в Лондоне, с обложкой Войцеха Ястшембовского. В социалистической Польше книга была запрещена." },
-    en: { title: "Folwark zwierzęcy (Animal Farm)", author: "George Orwell",
-      text: "Teresa Jeleńska’s Polish translation of Animal Farm, published by émigrés in London with a cover by Wojciech Jastrzębowski. In communist Poland the book was banned." }
+    ru: { title: "Folwark zwierzęcy («Скотный двор»)", author: "Джордж Оруэлл" },
+    en: { title: "Folwark zwierzęcy (Animal Farm)", author: "George Orwell" }
   },
   "image-92b79213-480w.webp": {
     url: "/publications/none-perekrestki-sudeb/", year: "1983",
     place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Russica", en: "Russica" },
-    ru: { title: "Перекрестки судеб", author: "Михаил Демин",
-      text: "Книга Михаила Демина (Георгия Трифонова) — писателя, прошедшего советские лагеря и в 1968 году оставшегося на Западе." },
-    en: { title: "Perekrestki sudeb (Crossroads of Fate)", author: "Mikhail Demin",
-      text: "A book by Mikhail Demin (Georgy Trifonov), a writer who had been through the Soviet camps and stayed in the West in 1968." }
+    ru: { title: "Перекрестки судеб", author: "Михаил Демин" },
+    en: { title: "Perekrestki sudeb (Crossroads of Fate)", author: "Mikhail Demin" }
   },
   "k-ponimaniiu-russkoi-revoliutsii_image_s-8926da12-300w.webp": {
     url: "/publications/k-ponimaniiu-russkoi-revoliutsii/", year: "1985",
     place: null, publisher: { ru: "Overseas Publications Interchange (OPI)", en: "Overseas Publications Interchange (OPI)" },
-    ru: { title: "К пониманию русской революции", author: "Мартин Малиа",
-      text: "Русский перевод книги американского историка об истоках и природе русской революции, изданный для читателей по ту сторону железного занавеса." },
-    en: { title: "K ponimaniiu russkoi revoliutsii (Understanding the Russian Revolution)", author: "Martin Malia",
-      text: "A Russian translation of the American historian’s book on the origins and nature of the Russian Revolution, published for readers behind the Iron Curtain." }
+    ru: { title: "К пониманию русской революции", author: "Мартин Малиа" },
+    en: { title: "K ponimaniiu russkoi revoliutsii (Understanding the Russian Revolution)", author: "Martin Malia" }
   },
   "korzhavin_spleteniia-bf43d65e-480w.webp": {
     url: "/publications/spleteniia/", year: "1981",
     place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
-    ru: { title: "Сплетения", author: "Наум Коржавин",
-      text: "Сборник стихов Наума Коржавина, вышедший в эмиграции: в 1973 году поэт был вынужден уехать из СССР в США." },
-    en: { title: "Spleteniia (Interweavings)", author: "Naum Korzhavin",
-      text: "A collection of poems by Naum Korzhavin, published in exile: in 1973 the poet was forced to leave the USSR for the United States." }
+    ru: { title: "Сплетения", author: "Наум Коржавин" },
+    en: { title: "Spleteniia (Interweavings)", author: "Naum Korzhavin" }
   },
   "lepkyi_bohdan_krutizh-e738e0b1-480w.webp": {
     url: "/publications/krutizh/", year: "1941",
     place: { ru: "Краков", en: "Kraków" }, publisher: { ru: "Ukrainischer Verlag", en: "Ukrainischer Verlag" },
-    ru: { title: "Крутіж", author: "Богдан Лепкий",
-      text: "Книга украинского писателя Богдана Лепкого, изданная в Кракове в 1941 году, в оформлении художника Эдварда Козака." },
-    en: { title: "Krutizh", author: "Bohdan Lepky",
-      text: "A book by the Ukrainian writer Bohdan Lepky, published in Kraków in 1941 and illustrated by the artist Edvard Kozak." }
+    ru: { title: "Крутіж", author: "Богдан Лепкий" },
+    en: { title: "Krutizh", author: "Bohdan Lepky" }
   },
   "limonov_dnevnik_neudachnika-0f981195-480w.webp": {
     url: "/publications/dnevnik-neudachnika/", year: "1982",
     place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Index", en: "Index" },
-    ru: { title: "Дневник неудачника", author: "Эдуард Лимонов",
-      text: "Исповедальная проза о жизни эмигранта на дне Нью-Йорка — продолжение линии, начатой романом «Это я — Эдичка»." },
-    en: { title: "Dnevnik neudachnika (Diary of a Loser)", author: "Eduard Limonov",
-      text: "Confessional prose about an émigré’s life on the margins of New York, continuing the line of his novel It’s Me, Eddie." }
+    ru: { title: "Дневник неудачника", author: "Эдуард Лимонов" },
+    en: { title: "Dnevnik neudachnika (Diary of a Loser)", author: "Eduard Limonov" }
   },
   "metropol-literaturnyi-almanakh_image_54m-0ff9765d-300w.webp": {
     url: "/publications/metropol-literaturnyi-almanakh/", year: "1979",
     place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "Ardis", en: "Ardis" },
-    ru: { title: "Метрополь. Литературный альманах", author: "",
-      text: "Альманах, собранный в Москве Василием Аксёновым, Виктором Ерофеевым, Андреем Битовым, Фазилем Искандером и Евгением Поповым в обход цензуры. После громкого скандала он вышел в Ardis." },
-    en: { title: "Metropol’. Literaturnyi al’manakh", author: "",
-      text: "An anthology put together in Moscow by Vasily Aksenov, Viktor Erofeyev, Andrei Bitov, Fazil Iskander and Evgeny Popov, bypassing the censors. After a major scandal it was published by Ardis." }
+    ru: { title: "Метрополь. Литературный альманах", author: "" },
+    en: { title: "Metropol’. Literaturnyi al’manakh", author: "" }
   },
   "nabokov_drugie_berega-cd06cb87-480w.webp": {
     url: "/publications/drugie-berega-book-1/", year: "1954",
     place: { ru: "Анн-Арбор", en: "Ann Arbor, MI" }, publisher: { ru: "Ardis", en: "Ardis" },
-    ru: { title: "Другие берега", author: "Владимир Набоков",
-      text: "Автобиография Набокова на русском языке — переработанная версия его английских воспоминаний: детство в Петербурге, бегство из России, годы эмиграции." },
-    en: { title: "Drugie berega (Other Shores)", author: "Vladimir Nabokov",
-      text: "Nabokov’s autobiography in Russian, a reworking of his English memoir: a St Petersburg childhood, flight from Russia, years in emigration." }
+    ru: { title: "Другие берега", author: "Владимир Набоков" },
+    en: { title: "Drugie berega (Other Shores)", author: "Vladimir Nabokov" }
   },
   "ni-sssr-ni-ssha_image_ojdbwh9-2ebc7aed-300w.webp": {
     url: "/publications/ni-sssr-ni-ssha/", year: "1983",
     place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Times Newspapers", en: "Times Newspapers" },
-    ru: { title: "Ни СССР, ни США", author: "Валентин Пруссаков",
-      text: "Книга эмигрантского журналиста Валентина Пруссакова — взгляд человека, оказавшегося между двумя мирами, советским и американским." },
-    en: { title: "Ni SSSR, ni SShA (Neither the USSR nor the USA)", author: "Valentin Prussakov",
-      text: "A book by the émigré journalist Valentin Prussakov, written by a man caught between two worlds, the Soviet and the American." }
+    ru: { title: "Ни СССР, ни США", author: "Валентин Пруссаков" },
+    en: { title: "Ni SSSR, ni SShA (Neither the USSR nor the USA)", author: "Valentin Prussakov" }
   },
   "osadchy_cataract-0542ebcb-480w.webp": {
     url: "/publications/cataract-1-2/", year: "1976",
     place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "A Helen and Kurt Wolff Book", en: "A Helen and Kurt Wolff Book" },
-    ru: { title: "Cataract («Більмо»)", author: "Михайло Осадчий",
-      text: "Английский перевод лагерных воспоминаний украинского журналиста, арестованного в 1965 году во время волны арестов украинской интеллигенции." },
-    en: { title: "Cataract", author: "Mykhailo Osadchy",
-      text: "The camp memoir of a Ukrainian journalist arrested in 1965 during a wave of arrests of the Ukrainian intelligentsia, translated by Marco Carynnyk." }
+    ru: { title: "Cataract («Більмо»)", author: "Михайло Осадчий" },
+    en: { title: "Cataract", author: "Mykhailo Osadchy" }
   },
   "pencil-stub_image_nhlcryc-3c063bd2-300w.webp": {
     url: "/publications/ogryzkom-karandasha-stikhi-i-proza-book-7/", year: "1971",
     place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
-    ru: { title: "Огрызком карандаша. Стихи и проза", author: "Евгений Кушев",
-      text: "Стихи и проза молодого поэта, арестованного после демонстрации на Пушкинской площади в январе 1967 года." },
-    en: { title: "Ogryzkom karandasha (With a Pencil Stub)", author: "Evgeny Kushev",
-      text: "Poems and prose by a young poet arrested after the demonstration on Pushkin Square in January 1967." }
+    ru: { title: "Огрызком карандаша. Стихи и проза", author: "Евгений Кушев" },
+    en: { title: "Ogryzkom karandasha (With a Pencil Stub)", author: "Evgeny Kushev" }
   },
   "prazdnikov-prazdnik-detskii-sbornik_imag-afd358af-300w.webp": {
     url: "/publications/prazdnikov-prazdnik-detskii-sbornik/", year: "1984",
     place: { ru: "Найак, Нью-Йорк", en: "Nyack, NY" }, publisher: { ru: "«Трезвон»", en: "Trezvon" },
-    ru: { title: "Праздников праздник. Детский сборник", author: "",
-      text: "Сборник для детей эмигрантского издательства «Трезвон»: тамиздат выпускал книги и для самых маленьких читателей." },
-    en: { title: "Prazdnikov prazdnik (The Feast of Feasts)", author: "",
-      text: "A children’s anthology from the émigré publisher Trezvon: tamizdat had books for its youngest readers too." }
+    ru: { title: "Праздников праздник. Детский сборник", author: "" },
+    en: { title: "Prazdnikov prazdnik (The Feast of Feasts)", author: "" }
   },
   "prose-and-poems_image_zt1ntn0-ab71cfaa-300w.webp": {
     url: "/publications/proza-i-poeziia-book-7/", year: "1968",
     place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
-    ru: { title: "Проза и поэзия", author: "Булат Окуджава",
-      text: "Избранное Окуджавы, перепечатанное из советских изданий: повесть «Будь здоров, школяр», рассказ «Промоксис» и почти двести стихотворений." },
-    en: { title: "Proza i poeziia (Prose and Poetry)", author: "Bulat Okudzhava",
-      text: "Okudzhava’s selected writings reprinted from Soviet editions: the novella Good Luck, Schoolboy, the story “Promoksis” and nearly two hundred poems." }
+    ru: { title: "Проза и поэзия", author: "Булат Окуджава" },
+    en: { title: "Proza i poeziia (Prose and Poetry)", author: "Bulat Okudzhava" }
   },
   "stikhi-i-poemy-1912-1932_image_3ip02or-e494524c-300w.webp": {
     url: "/publications/stikhi-i-poemy-1912-1932/", year: "1961",
     place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "University of Michigan Press", en: "University of Michigan Press" },
-    ru: { title: "Стихи и поэмы 1912–1932", author: "Борис Пастернак",
-      text: "Первый том собрания сочинений Пастернака под редакцией Глеба Струве, изданного в Мичигане вскоре после истории с «Доктором Живаго» и Нобелевской премией." },
-    en: { title: "Stikhi i poemy 1912–1932 (Poems 1912–1932)", author: "Boris Pasternak",
-      text: "The first volume of Pasternak’s collected works, edited by Gleb Struve and published in Michigan soon after the Doctor Zhivago affair and the Nobel Prize." }
+    ru: { title: "Стихи и поэмы 1912–1932", author: "Борис Пастернак" },
+    en: { title: "Stikhi i poemy 1912–1932 (Poems 1912–1932)", author: "Boris Pasternak" }
   },
   "suicide_image_cu1k0fh-bc91003d-300w.webp": {
     url: "/publications/samoubiitsa-book-7/", year: "1980",
     place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "Ardis", en: "Ardis" },
-    ru: { title: "Самоубийца", author: "Николай Эрдман",
-      text: "Сатирическая пьеса 1928 года о маленьком человеке, который грозится покончить с собой. Её запретили ещё на репетициях — и у Мейерхольда, и во МХАТе." },
-    en: { title: "Samoubiitsa (The Suicide)", author: "Nikolai Erdman",
-      text: "A 1928 satirical play about a little man who threatens to kill himself. It was banned while still in rehearsal, both at Meyerhold’s theatre and at the Moscow Art Theatre." }
+    ru: { title: "Самоубийца", author: "Николай Эрдман" },
+    en: { title: "Samoubiitsa (The Suicide)", author: "Nikolai Erdman" }
   },
   "the_steel_bird_aksenov-7d41fc56-480w.webp": {
     url: "/publications/the-steel-bird/", year: "1979",
     place: { ru: "Мичиган", en: "Michigan" }, publisher: { ru: "Ardis", en: "Ardis" },
-    ru: { title: "The Steel Bird and Other Stories", author: "Василий Аксёнов",
-      text: "Рассказы одного из лидеров «молодой прозы» в английских переводах. Заглавная повесть «Стальная птица» в СССР так и не была напечатана." },
-    en: { title: "The Steel Bird and Other Stories", author: "Vasily Aksenov",
-      text: "Stories by a leading figure of Soviet “young prose”, in English translation. The title novella, The Steel Bird, was never published in the USSR." }
+    ru: { title: "The Steel Bird and Other Stories", author: "Василий Аксёнов" },
+    en: { title: "The Steel Bird and Other Stories", author: "Vasily Aksenov" }
   },
   "tupolevskaia-sharaga_image_7chuqkv-2aeab4b1-300w.webp": {
     url: "/publications/tupolevskaia-sharaga/", year: "1971",
     place: { ru: "Франкфурт-на-Майне", en: "Frankfurt am Main" }, publisher: { ru: "«Посев»", en: "Posev" },
-    ru: { title: "Туполевская шарага", author: "А. Шарагин",
-      text: "Воспоминания авиаконструктора, писавшего под псевдонимом, о тюремном КБ, где в 1930–40-е годы арестованные инженеры во главе с Андреем Туполевым проектировали самолёты." },
-    en: { title: "Tupolevskaia sharaga (Tupolev’s Sharashka)", author: "A. Sharagin",
-      text: "A pseudonymous aircraft engineer’s memoir of the prison design bureau where, in the 1930s and 40s, arrested engineers led by Andrei Tupolev designed aeroplanes." }
+    ru: { title: "Туполевская шарага", author: "А. Шарагин" },
+    en: { title: "Tupolevskaia sharaga (Tupolev’s Sharashka)", author: "A. Sharagin" }
   },
   "vesennii-list-a-leaf-of-spring_image_f6b-ab5c25b1-300w.webp": {
     url: "/publications/vesennii-list-a-leaf-of-spring/", year: "1961",
     place: { ru: "Нью-Йорк", en: "New York" }, publisher: { ru: "Praeger", en: "Praeger" },
-    ru: { title: "Весенний лист. A Leaf of Spring", author: "Александр Есенин-Вольпин",
-      text: "Двуязычное издание стихов и «Свободного философского трактата» математика, сына Сергея Есенина. Позже Вольпин стал одним из организаторов «митинга гласности» 1965 года." },
-    en: { title: "Vesennii list. A Leaf of Spring", author: "Aleksandr Esenin-Volpin",
-      text: "A bilingual edition of poems and the “Free Philosophical Treatise” by the mathematician and son of Sergei Esenin, who later helped organise the 1965 “glasnost meeting”." }
+    ru: { title: "Весенний лист. A Leaf of Spring", author: "Александр Есенин-Вольпин" },
+    en: { title: "Vesennii list. A Leaf of Spring", author: "Aleksandr Esenin-Volpin" }
   },
   "zona-zapiski-nadziratelia_image_b9hsnvn-6dcefcb9-300w.webp": {
     url: "/publications/zona-zapiski-nadziratelia/", year: "1982",
     place: { ru: "Анн-Арбор", en: "Ann Arbor" }, publisher: { ru: "Hermitage", en: "Hermitage" },
-    ru: { title: "Зона. Записки надзирателя", author: "Сергей Довлатов",
-      text: "Проза Довлатова, основанная на его армейской службе в охране исправительных лагерей в Коми: лагерный мир глазами надзирателя." },
-    en: { title: "Zona. Zapiski nadziratelia (The Zone: A Prison Camp Guard’s Story)", author: "Sergei Dovlatov",
-      text: "Dovlatov’s prose drawn from his army service as a guard in the prison camps of the Komi region: the camp world seen through a guard’s eyes." }
+    ru: { title: "Зона. Записки надзирателя", author: "Сергей Довлатов" },
+    en: { title: "Zona. Zapiski nadziratelia (The Zone: A Prison Camp Guard’s Story)", author: "Sergei Dovlatov" }
   }
 };
 </script>
@@ -645,21 +594,14 @@ const I18N = {
     langGroup: "Language",
     heroWords: ["Tamizdat", "from memory"],
     heroSub: "Match the book covers before time runs out",
-    intro: "Tamizdat books were printed abroad and carried into the Soviet Union in secret. Their covers passed from hand to hand — and stayed in readers’ memory.\nTurn over the cards, remember where each cover lies, and find every pair before the clock stops.",
+    intro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.\nDuis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
     play: "Play",
     howToPlay: "How to play",
     chooseLevel: "Choose a level",
     rulesTitle: "How to play",
     rulesIntro: "All the cards lie face down on the table. Under each card is the cover of a tamizdat book, and every cover appears exactly twice. Your goal is to find all the pairs before the time runs out.",
     rulesSteps: "Gameplay",
-    rules: [
-      "Before the game starts, all the covers are shown face up for a few seconds, so you know which books are on the table. Then the cards are gathered, shuffled and dealt face down.",
-      "Select a card to turn it over, then select a second one.",
-      "If the two covers are the same, the pair stays face up.",
-      "If they are different, both cards turn back after a moment. Remember where they were — you can also select the next card right away.",
-      "The clock starts when you turn over your first card. Find every pair before it reaches zero.",
-      "There are three levels: 10, 16 and 24 pairs. On a phone you can play the easy one; medium and hard are for a computer or tablet. When you win, you’ll see all the books from your game."
-    ],
+    rules: [],
     kbdNote: "You can play with a keyboard: the arrow keys move between cards, and Enter or Space turns a card over.",
     close: "Close",
     helpClock: "The clock keeps running while the rules are open.",
@@ -702,7 +644,7 @@ const I18N = {
     playAgain: "Play again",
     toArchive: "Open the tamizdat archive",
     archiveNote: "All of these books and over 2,700 more tamizdat publications are in the Tamizdat Project archive.",
-    booksHint: "Tap a cover to read about the book.",
+    booksHint: "Tap a cover to see the book’s details and its page in the archive.",
     openInArchive: "Open in the archive",
     bookDialog: "About the book",
     booksTitle: "Books from your game",
@@ -724,21 +666,14 @@ const I18N = {
     langGroup: "Язык",
     heroWords: ["Тамиздат", "по памяти"],
     heroSub: "Найдите пары обложек, пока не кончилось время",
-    intro: "Книги тамиздата печатали за границей и тайно провозили в Советский Союз. Их обложки переходили из рук в руки — и оставались в памяти читателей.\nОткрывайте карточки, запоминайте, где лежит каждая обложка, и найдите все пары, пока идёт время.",
+    intro: "Лорем ипсум долор сит амет, консектетур адиписцинг элит, сед до эиусмод темпор инцидидунт ут лаборе эт долоре магна аликуа. Ут эним ад миним вениам, квис ноструд экзерцитатион улламко лаборис.\nДуис ауте ируре долор ин репрехендерит ин волуптате велит эссе циллум долоре эу фугиат нулла париатур.",
     play: "Играть",
     howToPlay: "Как играть",
     chooseLevel: "Выбрать уровень",
     rulesTitle: "Как играть",
     rulesIntro: "Все карточки лежат на столе рубашкой вверх. Под каждой — обложка книги тамиздата, и каждая обложка встречается ровно два раза. Ваша цель — найти все пары, пока не кончилось время.",
     rulesSteps: "Ход игры",
-    rules: [
-      "Перед началом игры все обложки на несколько секунд открываются — так вы увидите, какие книги лежат на столе. Затем карточки собираются в колоду, перемешиваются и раскладываются рубашкой вверх.",
-      "Нажмите на карточку, чтобы перевернуть её, а затем — на вторую.",
-      "Если обложки одинаковые, пара остаётся открытой.",
-      "Если разные, через мгновение обе карточки перевернутся обратно. Запомните, где они лежали, — а можно сразу нажать на следующую карточку.",
-      "Время пойдёт, как только вы откроете первую карточку. Найдите все пары, пока часы не дойдут до нуля.",
-      "Уровней три: 10, 16 и 24 пары. На телефоне доступен лёгкий уровень, средний и сложный — на компьютере или планшете. Если вы успеете, то увидите все книги из своей игры."
-    ],
+    rules: [],
     kbdNote: "Можно играть с клавиатуры: стрелки переключают карточки, Enter или пробел переворачивают карточку.",
     close: "Закрыть",
     helpClock: "Пока открыты правила, время идёт.",
@@ -781,7 +716,7 @@ const I18N = {
     playAgain: "Сыграть ещё раз",
     toArchive: "Открыть архив тамиздата",
     archiveNote: "Эти книги и ещё более 2700 изданий тамиздата — в архиве Tamizdat Project.",
-    booksHint: "Нажмите на обложку, чтобы узнать о книге.",
+    booksHint: "Нажмите на обложку, чтобы увидеть данные о книге и её страницу в архиве.",
     openInArchive: "Открыть в архиве",
     bookDialog: "О книге",
     booksTitle: "Книги из вашей игры",
@@ -1331,7 +1266,6 @@ function fmt(s) { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:$
             <p class="meta">${meta.map(x => `<span class="item">${esc(x)}</span>`).join("")}</p>
           </div>
           <div class="bd-rest">
-            ${info.text ? `<p class="bd-text">${esc(info.text)}</p>` : ""}
             ${info.url ? `<a class="btn primary" href="${esc(info.url)}" target="_blank" rel="noopener">${esc(t("openInArchive"))} ↗</a>` : ""}
           </div>
         </div>
@@ -1375,7 +1309,7 @@ function fmt(s) { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 60)}:$
      Four cards: A B B A. Open 0 and 1 (different) → they turn back;
      open 2 and 1 (same) → a pair; open 3 and 0 → the second pair. */
   const DEMO_COVERS = [25, 20, 20, 25];
-  const HAND_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13.5V4.8a1.5 1.5 0 0 1 3 0v6.7m0-1.7a1.5 1.5 0 0 1 3 0v1.7m0-1a1.5 1.5 0 0 1 3 0v1.5m0-.6a1.5 1.5 0 0 1 3 0v4.1c0 3.5-2.7 6.5-6.2 6.5h-1.6c-2 0-3.8-1-4.9-2.7l-2.6-4.1a1.6 1.6 0 0 1 2.5-2l1.8 1.9"/></svg>';
+  const HAND_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13.5V4.8A1.5 1.5 0 0 1 11.5 4.8V9.8A1.5 1.5 0 0 1 14.5 9.8V10.8A1.5 1.5 0 0 1 17.5 10.8V11.7A1.5 1.5 0 0 1 20.5 11.7V15.8C20.5 19.3 17.8 22.3 14.3 22.3H12.7C10.7 22.3 8.9 21.3 7.8 19.6L5.2 15.5A1.6 1.6 0 0 1 7.7 13.5L8.5 14.3Z"/><path fill="none" d="M11.5 9.8V12M14.5 10.8V12.4M17.5 11.7V12.8"/></svg>';
   // Each step: the table after it — open (unmatched face-up), matched, wrong — plus the hand and caption.
   const DEMO_STEPS = [
     { ms: 900,  open: [],     m: [],          hand: null, cap: 0 },
